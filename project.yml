@@ -3,52 +3,103 @@ options:
   bundleIdPrefix: com.mitre88
   deploymentTarget:
     iOS: "18.0"
-  xcodeVersion: "16.0"
-  generateEmptyDirectories: true
+  developmentLanguage: en
   groupSortPosition: top
+
+configs:
+  Debug: debug
+  Release: release
+  # Optimizada como Release, con el modo de medición. Nunca se envía.
+  Medicion: release
+
+packages:
+  SplashKit:
+    path: Packages/SplashKit
 
 settings:
   base:
-    SWIFT_VERSION: 5.10
+    # Nombre visible de la app. Es el único lugar donde se cambia.
+    APP_DISPLAY_NAME: TetrisSplash
+    SWIFT_VERSION: "6.0"
     IPHONEOS_DEPLOYMENT_TARGET: "18.0"
-    MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: 1
-    PRODUCT_BUNDLE_IDENTIFIER: com.mitre88.tetrissplash
-    DEVELOPMENT_TEAM: ""
-    SWIFT_STRICT_CONCURRENCY: complete
-    ENABLE_PREVIEWS: YES
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: 2
+    DEVELOPMENT_TEAM: 8UTGJ9D5B6
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+  configs:
+    Medicion:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: MEDICION
 
 targets:
   TetrisSplash:
     type: application
     platform: iOS
-    deploymentTarget: "18.0"
     sources:
-      - path: TetrisSplash
-        excludes:
-          - "**/.DS_Store"
+      - path: Splash
+    dependencies:
+      - package: SplashKit
+        product: SplashCore
+      - package: SplashKit
+        product: SplashScene
     settings:
       base:
-        INFOPLIST_FILE: TetrisSplash/Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.mitre88.tetrissplash
+        INFOPLIST_FILE: Splash/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        SWIFT_STRICT_CONCURRENCY: complete
+        TARGETED_DEVICE_FAMILY: "1,2"
     info:
-      path: TetrisSplash/Info.plist
+      path: Splash/Info.plist
       properties:
-        CFBundleName: TetrisSplash
-        CFBundleDisplayName: TetrisSplash
-        CFBundleShortVersionString: "1.0.0"
-        CFBundleVersion: "1"
+        CFBundleName: $(APP_DISPLAY_NAME)
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, es]
+        ITSAppUsesNonExemptEncryption: false
         LSRequiresIPhoneOS: true
-        UILaunchStoryboardName: LaunchScreen
-        UIRequiresFullScreen: true
+        UILaunchScreen:
+          UIColorName: LaunchBackground
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         UISupportedInterfaceOrientations~ipad:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown
-        UIStatusBarStyle: UIStatusBarStyleLightContent
-        UIViewControllerBasedStatusBarAppearance: false
-        NSHumanReadableDescription: TetrisSplash - Tetris Moderno con efectos splash
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+
+  TetrisSplashTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SplashTests
+    dependencies:
+      - target: TetrisSplash
+      - package: SplashKit
+        product: SplashCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mitre88.tetrissplash.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  TetrisSplash:
+    build:
+      targets:
+        TetrisSplash: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - TetrisSplashTests
+        - package: SplashKit/SplashCoreTests
+    profile:
+      config: Medicion
+    archive:
+      config: Release

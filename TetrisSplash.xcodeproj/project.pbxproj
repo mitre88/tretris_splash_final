@@ -7,60 +7,91 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1480C29FBA12A87E70E145FD /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16616A4A963922BD60FBC52A /* ContentView.swift */; };
-		288E6024B093C0D71E3D8782 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7665AD8D3CE854589D8CC8AF /* GameView.swift */; };
-		2BEC13F07D9808F005171397 /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03CADA4E14C80341BE6DCAD4 /* BoardView.swift */; };
-		2CA1AABF8A36222C29CA7654 /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11912967C25C0AC825C340F3 /* GameOverView.swift */; };
-		365F8372C8459F3DC1B68BC4 /* GameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAF81A3E888B4279B6E2430 /* GameViewModel.swift */; };
-		4CBD9316B199431811F0FD6D /* GameControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE9CE1F7BE488523965C7DB2 /* GameControlsView.swift */; };
-		50FFD162BD59DE0BE76DAA40 /* TetrisBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9243930668D7A79D34EAD772 /* TetrisBoard.swift */; };
-		7E37C2CE040B52718A347AAA /* TetrisSplashApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D4192FB6DFA822B98081933 /* TetrisSplashApp.swift */; };
-		AF9981A45ED97735191275C1 /* HapticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9542957242364B93B2A83530 /* HapticsManager.swift */; };
-		B88591173F9EDCAFE64C8695 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6E9AF48296BFF93D8CA6FA5B /* Assets.xcassets */; };
-		C3C750012D94D4406B076B8F /* Color+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA37132E7E4AB79C9E44117 /* Color+Extensions.swift */; };
-		D446A4D26E0EC2FD84147FD6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5C62D180866A68ABDBBB6A /* HomeView.swift */; };
-		EB90452232B96065D5A6A11C /* TetrisModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D039C4C8F16122779734B8E /* TetrisModels.swift */; };
+		00F483468338F8EB68199085 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42DAD5BCF2E0ECD209ABD591 /* Settings.swift */; };
+		0C823AE92017322895974135 /* SplashCore in Frameworks */ = {isa = PBXBuildFile; productRef = CAFDD7455AA25E21911FAD1D /* SplashCore */; };
+		0CA4EF1157BA60B1E4CD4DBD /* SessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92A0D78A813150C23C86242E /* SessionTests.swift */; };
+		25AA72A83A604407BD07022C /* MenuViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EB72D068ABE19C6D2F1BFC2 /* MenuViews.swift */; };
+		2A21048EFCF8D18902C20A6D /* GameSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1258C298221A3F72B7E1A31 /* GameSession.swift */; };
+		42A5CE6EF44E0A1EED58F05D /* Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E6B1CFFF1244FD53B846C7F /* Style.swift */; };
+		648D411E3E8B68A27B682286 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AB79858069288B0FEE97F507 /* PrivacyInfo.xcprivacy */; };
+		83FD3BE00240A708AEAE406E /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B3966C3C6B796C26926A13 /* GameView.swift */; };
+		84D32D39CA5933573B8BC5D3 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = BBFE05EB39A6966567584E9F /* Localizable.xcstrings */; };
+		8C8E6848F87C1C83667AC41D /* DemoMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F80EE22D17F4117BAB84F74 /* DemoMode.swift */; };
+		9A2C25D2BB7F76D4565CCCC9 /* SplashScene in Frameworks */ = {isa = PBXBuildFile; productRef = 2788D6205E5B9A2F5F8DF802 /* SplashScene */; };
+		B4AC532C13863B4E4E76536B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 74F1DD87F8828EE706A47271 /* Assets.xcassets */; };
+		C288D914FE09FBDD5DF62C30 /* SplashApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5954C29B37E57211BCCF285 /* SplashApp.swift */; };
+		CEA1D70C5767D97763537487 /* SoundBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F65C81E996521B094EEFECA /* SoundBox.swift */; };
+		D006CDB0C80EF799DCE0D920 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 539E33F8D147065E3FD90E27 /* Haptics.swift */; };
+		D312BB480345F02715D5C012 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B35371C15090BE3C1E6381B /* RootView.swift */; };
+		F160695CF924291D36E07B73 /* SplashCore in Frameworks */ = {isa = PBXBuildFile; productRef = E0262A704E285782A6642264 /* SplashCore */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		6F78D6026699941CB59B5948 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EB7045E89D78FDA300ED00B1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 39C1821EAF18AD321704302C;
+			remoteInfo = TetrisSplash;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
-		03CADA4E14C80341BE6DCAD4 /* BoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardView.swift; sourceTree = "<group>"; };
-		11912967C25C0AC825C340F3 /* GameOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverView.swift; sourceTree = "<group>"; };
-		16616A4A963922BD60FBC52A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		3D039C4C8F16122779734B8E /* TetrisModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TetrisModels.swift; sourceTree = "<group>"; };
-		6D4192FB6DFA822B98081933 /* TetrisSplashApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TetrisSplashApp.swift; sourceTree = "<group>"; };
-		6E9AF48296BFF93D8CA6FA5B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		7665AD8D3CE854589D8CC8AF /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
-		9243930668D7A79D34EAD772 /* TetrisBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TetrisBoard.swift; sourceTree = "<group>"; };
-		9542957242364B93B2A83530 /* HapticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsManager.swift; sourceTree = "<group>"; };
+		2B05507627C99DABB8BC3A59 /* TetrisSplashTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TetrisSplashTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3F65C81E996521B094EEFECA /* SoundBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBox.swift; sourceTree = "<group>"; };
+		42DAD5BCF2E0ECD209ABD591 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		4EB72D068ABE19C6D2F1BFC2 /* MenuViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuViews.swift; sourceTree = "<group>"; };
+		539E33F8D147065E3FD90E27 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		5F80EE22D17F4117BAB84F74 /* DemoMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoMode.swift; sourceTree = "<group>"; };
+		74F1DD87F8828EE706A47271 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7B35371C15090BE3C1E6381B /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		7E6B1CFFF1244FD53B846C7F /* Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Style.swift; sourceTree = "<group>"; };
+		92A0D78A813150C23C86242E /* SessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTests.swift; sourceTree = "<group>"; };
+		AB79858069288B0FEE97F507 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B1258C298221A3F72B7E1A31 /* GameSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSession.swift; sourceTree = "<group>"; };
+		BBFE05EB39A6966567584E9F /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		C301776161FDCA4A129AAE26 /* TetrisSplash.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TetrisSplash.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		CBF080576CFD97E70243C039 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		DE9CE1F7BE488523965C7DB2 /* GameControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameControlsView.swift; sourceTree = "<group>"; };
-		EAA37132E7E4AB79C9E44117 /* Color+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Extensions.swift"; sourceTree = "<group>"; };
-		FBAF81A3E888B4279B6E2430 /* GameViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewModel.swift; sourceTree = "<group>"; };
-		FC5C62D180866A68ABDBBB6A /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		DFDF8120C815F6054D2F5324 /* SplashKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SplashKit; path = Packages/SplashKit; sourceTree = SOURCE_ROOT; };
+		EB0705D021542178F7F3D5BB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F2B3966C3C6B796C26926A13 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		F5954C29B37E57211BCCF285 /* SplashApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXGroup section */
-		0A2E358A9931764BC126227C /* GameOver */ = {
-			isa = PBXGroup;
-			children = (
-				41E885E561C84C5359A597AE /* Views */,
+/* Begin PBXFrameworksBuildPhase section */
+		774A0ABDF12BC5C3354D0D8E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C823AE92017322895974135 /* SplashCore in Frameworks */,
+				9A2C25D2BB7F76D4565CCCC9 /* SplashScene in Frameworks */,
 			);
-			path = GameOver;
-			sourceTree = "<group>";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-		15783B0C17919BA120FE1F74 /* ViewModels */ = {
+		92192957364E7431E464EA46 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F160695CF924291D36E07B73 /* SplashCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		00E046AFF53717D14489F4EF /* Feedback */ = {
 			isa = PBXGroup;
 			children = (
-				FBAF81A3E888B4279B6E2430 /* GameViewModel.swift */,
+				539E33F8D147065E3FD90E27 /* Haptics.swift */,
+				3F65C81E996521B094EEFECA /* SoundBox.swift */,
 			);
-			path = ViewModels;
+			path = Feedback;
 			sourceTree = "<group>";
 		};
 		2A7322A9364C95ED2F99B1FC /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				C301776161FDCA4A129AAE26 /* TetrisSplash.app */,
+				2B05507627C99DABB8BC3A59 /* TetrisSplashTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -68,142 +99,71 @@
 		327F3B4652ABAD0F539E1595 = {
 			isa = PBXGroup;
 			children = (
-				ECBE06DDD3C009A6C1A972AF /* TetrisSplash */,
+				B6F125EA56C68071DE556CD5 /* Packages */,
+				3A30501A85141B168CF01AC2 /* Splash */,
+				8684C7274BE370B9B09E52B5 /* SplashTests */,
 				2A7322A9364C95ED2F99B1FC /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		40C607477B68FAA061620C35 /* Features */ = {
+		36AD81411FE7A0195D43F956 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				E09F0B37E88EA154CBD10CFE /* Game */,
-				0A2E358A9931764BC126227C /* GameOver */,
-				9296E42DD1433904AD2F9F65 /* Home */,
-			);
-			path = Features;
-			sourceTree = "<group>";
-		};
-		41E885E561C84C5359A597AE /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				11912967C25C0AC825C340F3 /* GameOverView.swift */,
-			);
-			path = Views;
-			sourceTree = "<group>";
-		};
-		6D0EDDF388B836E54D875D31 /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				6E9AF48296BFF93D8CA6FA5B /* Assets.xcassets */,
+				74F1DD87F8828EE706A47271 /* Assets.xcassets */,
+				BBFE05EB39A6966567584E9F /* Localizable.xcstrings */,
+				AB79858069288B0FEE97F507 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
 		};
-		8882252FF68DB2291E6D0ADB /* Views */ = {
+		3966E097CF20C61F156588DF /* Screens */ = {
 			isa = PBXGroup;
 			children = (
-				03CADA4E14C80341BE6DCAD4 /* BoardView.swift */,
-				DE9CE1F7BE488523965C7DB2 /* GameControlsView.swift */,
-				7665AD8D3CE854589D8CC8AF /* GameView.swift */,
+				F2B3966C3C6B796C26926A13 /* GameView.swift */,
+				4EB72D068ABE19C6D2F1BFC2 /* MenuViews.swift */,
+				7B35371C15090BE3C1E6381B /* RootView.swift */,
+				7E6B1CFFF1244FD53B846C7F /* Style.swift */,
 			);
-			path = Views;
+			path = Screens;
 			sourceTree = "<group>";
 		};
-		8B925D413D46785530B3DED8 /* Effects */ = {
+		3A30501A85141B168CF01AC2 /* Splash */ = {
 			isa = PBXGroup;
 			children = (
+				F443E9958DCF53191D2ADCEB /* App */,
+				00E046AFF53717D14489F4EF /* Feedback */,
+				36AD81411FE7A0195D43F956 /* Resources */,
+				3966E097CF20C61F156588DF /* Screens */,
+				EB0705D021542178F7F3D5BB /* Info.plist */,
 			);
-			path = Effects;
+			path = Splash;
 			sourceTree = "<group>";
 		};
-		9296E42DD1433904AD2F9F65 /* Home */ = {
+		8684C7274BE370B9B09E52B5 /* SplashTests */ = {
 			isa = PBXGroup;
 			children = (
-				F9CECF2CFD0D6EAD9A32DCDA /* Views */,
+				92A0D78A813150C23C86242E /* SessionTests.swift */,
 			);
-			path = Home;
+			path = SplashTests;
 			sourceTree = "<group>";
 		};
-		B9F1EFA49973EA1818487D67 /* Extensions */ = {
+		B6F125EA56C68071DE556CD5 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				EAA37132E7E4AB79C9E44117 /* Color+Extensions.swift */,
+				DFDF8120C815F6054D2F5324 /* SplashKit */,
 			);
-			path = Extensions;
+			path = Packages;
 			sourceTree = "<group>";
 		};
-		C457120B17CC0B430082FE36 /* App */ = {
+		F443E9958DCF53191D2ADCEB /* App */ = {
 			isa = PBXGroup;
 			children = (
-				16616A4A963922BD60FBC52A /* ContentView.swift */,
-				6D4192FB6DFA822B98081933 /* TetrisSplashApp.swift */,
+				5F80EE22D17F4117BAB84F74 /* DemoMode.swift */,
+				B1258C298221A3F72B7E1A31 /* GameSession.swift */,
+				42DAD5BCF2E0ECD209ABD591 /* Settings.swift */,
+				F5954C29B37E57211BCCF285 /* SplashApp.swift */,
 			);
 			path = App;
-			sourceTree = "<group>";
-		};
-		CC079D51D6A7BEFBDE182F11 /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				9243930668D7A79D34EAD772 /* TetrisBoard.swift */,
-				3D039C4C8F16122779734B8E /* TetrisModels.swift */,
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
-		DBA0B97A781C89419D619E56 /* Haptics */ = {
-			isa = PBXGroup;
-			children = (
-				9542957242364B93B2A83530 /* HapticsManager.swift */,
-			);
-			path = Haptics;
-			sourceTree = "<group>";
-		};
-		DF9742602D546698E72C4AD3 /* Audio */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Audio;
-			sourceTree = "<group>";
-		};
-		E09F0B37E88EA154CBD10CFE /* Game */ = {
-			isa = PBXGroup;
-			children = (
-				CC079D51D6A7BEFBDE182F11 /* Models */,
-				15783B0C17919BA120FE1F74 /* ViewModels */,
-				8882252FF68DB2291E6D0ADB /* Views */,
-			);
-			path = Game;
-			sourceTree = "<group>";
-		};
-		ECBE06DDD3C009A6C1A972AF /* TetrisSplash */ = {
-			isa = PBXGroup;
-			children = (
-				C457120B17CC0B430082FE36 /* App */,
-				F0349B127195DE9F0E24B48B /* Core */,
-				40C607477B68FAA061620C35 /* Features */,
-				6D0EDDF388B836E54D875D31 /* Resources */,
-				CBF080576CFD97E70243C039 /* Info.plist */,
-			);
-			path = TetrisSplash;
-			sourceTree = "<group>";
-		};
-		F0349B127195DE9F0E24B48B /* Core */ = {
-			isa = PBXGroup;
-			children = (
-				DF9742602D546698E72C4AD3 /* Audio */,
-				8B925D413D46785530B3DED8 /* Effects */,
-				B9F1EFA49973EA1818487D67 /* Extensions */,
-				DBA0B97A781C89419D619E56 /* Haptics */,
-			);
-			path = Core;
-			sourceTree = "<group>";
-		};
-		F9CECF2CFD0D6EAD9A32DCDA /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				FC5C62D180866A68ABDBBB6A /* HomeView.swift */,
-			);
-			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -215,6 +175,7 @@
 			buildPhases = (
 				31CF6095834AE07CB5641CF3 /* Sources */,
 				2D91F474FA50088312066FBA /* Resources */,
+				774A0ABDF12BC5C3354D0D8E /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -222,10 +183,32 @@
 			);
 			name = TetrisSplash;
 			packageProductDependencies = (
+				CAFDD7455AA25E21911FAD1D /* SplashCore */,
+				2788D6205E5B9A2F5F8DF802 /* SplashScene */,
 			);
 			productName = TetrisSplash;
 			productReference = C301776161FDCA4A129AAE26 /* TetrisSplash.app */;
 			productType = "com.apple.product-type.application";
+		};
+		D9ED5B2F46BBDCCF881AC913 /* TetrisSplashTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F3B76D30B9C220C5EFCA938E /* Build configuration list for PBXNativeTarget "TetrisSplashTests" */;
+			buildPhases = (
+				E0D6BDB05C1C71F3CBF09A85 /* Sources */,
+				92192957364E7431E464EA46 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0044C4ECD3B5EE4975BE91B3 /* PBXTargetDependency */,
+			);
+			name = TetrisSplashTests;
+			packageProductDependencies = (
+				E0262A704E285782A6642264 /* SplashCore */,
+			);
+			productName = TetrisSplashTests;
+			productReference = 2B05507627C99DABB8BC3A59 /* TetrisSplashTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -234,28 +217,38 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1600;
+				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					39C1821EAF18AD321704302C = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = 8UTGJ9D5B6;
+						ProvisioningStyle = Automatic;
+					};
+					D9ED5B2F46BBDCCF881AC913 = {
+						DevelopmentTeam = 8UTGJ9D5B6;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
 			buildConfigurationList = 361C7488D2EC3AF0EEB7A1AB /* Build configuration list for PBXProject "TetrisSplash" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
 				en,
+				es,
 			);
 			mainGroup = 327F3B4652ABAD0F539E1595;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				643599D8B6C2B45B5D023809 /* XCLocalSwiftPackageReference "Packages/SplashKit" */,
+			);
 			preferredProjectObjectVersion = 77;
+			productRefGroup = 2A7322A9364C95ED2F99B1FC /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				39C1821EAF18AD321704302C /* TetrisSplash */,
+				D9ED5B2F46BBDCCF881AC913 /* TetrisSplashTests */,
 			);
 		};
 /* End PBXProject section */
@@ -265,7 +258,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B88591173F9EDCAFE64C8695 /* Assets.xcassets in Resources */,
+				B4AC532C13863B4E4E76536B /* Assets.xcassets in Resources */,
+				84D32D39CA5933573B8BC5D3 /* Localizable.xcstrings in Resources */,
+				648D411E3E8B68A27B682286 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -276,66 +271,43 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2BEC13F07D9808F005171397 /* BoardView.swift in Sources */,
-				C3C750012D94D4406B076B8F /* Color+Extensions.swift in Sources */,
-				1480C29FBA12A87E70E145FD /* ContentView.swift in Sources */,
-				4CBD9316B199431811F0FD6D /* GameControlsView.swift in Sources */,
-				2CA1AABF8A36222C29CA7654 /* GameOverView.swift in Sources */,
-				288E6024B093C0D71E3D8782 /* GameView.swift in Sources */,
-				365F8372C8459F3DC1B68BC4 /* GameViewModel.swift in Sources */,
-				AF9981A45ED97735191275C1 /* HapticsManager.swift in Sources */,
-				D446A4D26E0EC2FD84147FD6 /* HomeView.swift in Sources */,
-				50FFD162BD59DE0BE76DAA40 /* TetrisBoard.swift in Sources */,
-				EB90452232B96065D5A6A11C /* TetrisModels.swift in Sources */,
-				7E37C2CE040B52718A347AAA /* TetrisSplashApp.swift in Sources */,
+				8C8E6848F87C1C83667AC41D /* DemoMode.swift in Sources */,
+				2A21048EFCF8D18902C20A6D /* GameSession.swift in Sources */,
+				83FD3BE00240A708AEAE406E /* GameView.swift in Sources */,
+				D006CDB0C80EF799DCE0D920 /* Haptics.swift in Sources */,
+				25AA72A83A604407BD07022C /* MenuViews.swift in Sources */,
+				D312BB480345F02715D5C012 /* RootView.swift in Sources */,
+				00F483468338F8EB68199085 /* Settings.swift in Sources */,
+				CEA1D70C5767D97763537487 /* SoundBox.swift in Sources */,
+				C288D914FE09FBDD5DF62C30 /* SplashApp.swift in Sources */,
+				42A5CE6EF44E0A1EED58F05D /* Style.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E0D6BDB05C1C71F3CBF09A85 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0CA4EF1157BA60B1E4CD4DBD /* SessionTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		0044C4ECD3B5EE4975BE91B3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 39C1821EAF18AD321704302C /* TetrisSplash */;
+			targetProxy = 6F78D6026699941CB59B5948 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
-		3FE3D1AB99A4D2913F1B5B8A /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				INFOPLIST_FILE = TetrisSplash/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.mitre88.tetrissplash;
-				SDKROOT = iphoneos;
-				SWIFT_STRICT_CONCURRENCY = complete;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		6C3C457050A48F6E2222D050 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				INFOPLIST_FILE = TetrisSplash/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.mitre88.tetrissplash;
-				SDKROOT = iphoneos;
-				SWIFT_STRICT_CONCURRENCY = complete;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		79250588D9D2591600585842 /* Debug */ = {
+		2D29380FD09FDEE87E56DE51 /* Medicion */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_DISPLAY_NAME = TetrisSplash;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -365,13 +337,147 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 8UTGJ9D5B6;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = MEDICION;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Medicion;
+		};
+		3FE3D1AB99A4D2913F1B5B8A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Splash/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mitre88.tetrissplash;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4D2E225181408451AF253FF3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mitre88.tetrissplash.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TetrisSplash.app/TetrisSplash";
+			};
+			name = Debug;
+		};
+		5B637F5B9AF2FFBFB974C3D5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mitre88.tetrissplash.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TetrisSplash.app/TetrisSplash";
+			};
+			name = Release;
+		};
+		6C3C457050A48F6E2222D050 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Splash/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mitre88.tetrissplash;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		79250588D9D2591600585842 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_DISPLAY_NAME = TetrisSplash;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 8UTGJ9D5B6;
-				ENABLE_PREVIEWS = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -387,24 +493,59 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				MARKETING_VERSION = 1.0.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mitre88.tetrissplash;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
+		};
+		7CECB5DB172692A5DC7CE84B /* Medicion */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mitre88.tetrissplash.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TetrisSplash.app/TetrisSplash";
+			};
+			name = Medicion;
+		};
+		8AD5DFED6A218B23F61B9E2D /* Medicion */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Splash/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mitre88.tetrissplash;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Medicion;
 		};
 		D3D6913006FC26C8DFC39B53 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_DISPLAY_NAME = TetrisSplash;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -434,13 +575,14 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 8UTGJ9D5B6;
 				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_PREVIEWS = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -450,15 +592,15 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				MARKETING_VERSION = 1.0.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mitre88.tetrissplash;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
@@ -470,6 +612,7 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				6C3C457050A48F6E2222D050 /* Debug */,
+				8AD5DFED6A218B23F61B9E2D /* Medicion */,
 				3FE3D1AB99A4D2913F1B5B8A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -479,12 +622,45 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				79250588D9D2591600585842 /* Debug */,
+				2D29380FD09FDEE87E56DE51 /* Medicion */,
 				D3D6913006FC26C8DFC39B53 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		F3B76D30B9C220C5EFCA938E /* Build configuration list for PBXNativeTarget "TetrisSplashTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D2E225181408451AF253FF3 /* Debug */,
+				7CECB5DB172692A5DC7CE84B /* Medicion */,
+				5B637F5B9AF2FFBFB974C3D5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		643599D8B6C2B45B5D023809 /* XCLocalSwiftPackageReference "Packages/SplashKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SplashKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2788D6205E5B9A2F5F8DF802 /* SplashScene */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SplashScene;
+		};
+		CAFDD7455AA25E21911FAD1D /* SplashCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SplashCore;
+		};
+		E0262A704E285782A6642264 /* SplashCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SplashCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = EB7045E89D78FDA300ED00B1 /* Project object */;
 }
