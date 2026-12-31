@@ -166,7 +166,7 @@ public struct StageLayout: Equatable, Sendable {
         let controlsHeight = button * 3 + gap * 2
         let statusHeight = min(150, max(78, rail.height * 0.13))
         controls[.pause] = CGRect(x: rail.maxX - 44, y: rail.minY, width: 44, height: 44)
-        status = CGRect(x: rail.minX, y: rail.minY, width: railWidth - 48, height: statusHeight)
+        status = CGRect(x: rail.minX, y: rail.minY, width: railWidth - 44 - 12, height: statusHeight)
         pairedSlots(
             in: CGRect(
                 x: rail.minX, y: status.maxY + gap, width: railWidth,
@@ -200,9 +200,15 @@ public struct StageLayout: Equatable, Sendable {
 
     /// Sin pliegue, la división cede lo que el tablero necesite para usar todo el alto.
     private static func split(_ safe: CGRect, _ size: CGSize) -> CGFloat {
+        let safe = lowered(safe)
         let board = cell(width: .infinity, height: safe.height - 12) * (CGFloat(Board.columns) + 0.84) + 8
         let needed = safe.minX + board + panelButton(safe) + 56
         return min(max(size.width / 2, needed), size.width * 0.62)
+    }
+
+    private static func lowered(_ safe: CGRect) -> CGRect {
+        let top = max(safe.minY, 18)
+        return CGRect(x: safe.minX, y: top, width: safe.width, height: safe.maxY - top)
     }
 
     private static func panelButton(_ safe: CGRect) -> CGFloat { min(96, max(56, safe.height * 0.125)) }
@@ -210,6 +216,8 @@ public struct StageLayout: Equatable, Sendable {
     private mutating func layOutPanels(_ safe: CGRect, _ line: CGRect) {
         let margin: CGFloat = 16
         let clearance: CGFloat = 8
+        // Aire arriba aunque la pantalla no reserve margen.
+        let safe = Self.lowered(safe)
         let left = CGRect(x: safe.minX, y: safe.minY, width: line.minX - clearance - safe.minX, height: safe.height)
             .insetBy(dx: margin, dy: 6)
         let right = CGRect(x: line.maxX + clearance, y: safe.minY, width: safe.maxX - line.maxX - clearance, height: safe.height)

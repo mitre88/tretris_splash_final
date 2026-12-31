@@ -153,12 +153,11 @@ private struct SlotCaption: View {
 
     var body: some View {
         Text(text)
-            .font(.caption2.weight(.heavy))
-            .fontDesign(.rounded)
+            .font(.system(size: 12, weight: .heavy, design: .rounded))
             .foregroundStyle(Palette.ink)
             .lineLimit(1)
-            .minimumScaleFactor(0.6)
-            .padding(.horizontal, 8)
+            .minimumScaleFactor(0.92)
+            .padding(.horizontal, 4)
             .padding(.bottom, 7)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
     }
@@ -168,12 +167,16 @@ private struct StatusView: View {
     let isCompact: Bool
     let isNarrow: Bool
     @Environment(GameSession.self) private var session
+    @ScaledMetric(relativeTo: .subheadline) private var scaledNote = 15
+    private var noteSize: CGFloat { max(13, scaledNote) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: isCompact ? 0 : 4) {
             Text(session.score.points, format: .number)
                 .font(.system(isCompact ? .title : .largeTitle, design: .rounded, weight: .black))
                 .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
                 .contentTransition(.numericText(value: Double(session.score.points)))
                 .animation(.snappy, value: session.score.points)
                 .accessibilityLabel("Score")
@@ -193,17 +196,19 @@ private struct StatusView: View {
                     .transition(.opacity)
                 }
             }
-            .font(.system(.subheadline, design: .rounded, weight: .bold))
+            .font(.system(size: noteSize, weight: .bold, design: .rounded))
+            .lineLimit(isNarrow ? 2 : 1)
+            // Nunca por debajo de 11 puntos.
+            .minimumScaleFactor(11 / noteSize)
             .animation(.snappy(duration: 0.25), value: session.banner)
             if !isCompact, !isNarrow, session.record > 0 {
                 Text("Best \(session.record.formatted())")
-                    .font(.system(.footnote, design: .rounded, weight: .bold))
+                    .font(.system(size: noteSize, weight: .bold, design: .rounded))
+                    .minimumScaleFactor(11 / noteSize)
                     .foregroundStyle(Palette.brass)
             }
         }
         .foregroundStyle(.white)
-        .lineLimit(1)
-        .minimumScaleFactor(0.5)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: isCompact ? .leading : .topLeading)
     }
 

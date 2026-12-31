@@ -114,6 +114,29 @@ struct SessionTests {
         #expect(session.engine.piece?.origin.column == moved)
     }
 
+    @Test("Al terminar con récord, la pantalla de fin y lo guardado muestran esos puntos")
+    func newRecordOnGameOver() async throws {
+        let defaults = UserDefaults.standard
+        let saved = defaults.integer(forKey: "tetris_high_score")
+        defer { defaults.set(saved, forKey: "tetris_high_score") }
+        defaults.set(0, forKey: "tetris_high_score")
+        let session = try await session(GameEngine(generator: SeededGenerator(seed: 3)))
+        for _ in 0..<60 where !session.engine.isOver {
+            session.perform(.hardDrop)
+            run(session, 1.4)
+        }
+        run(session, 1.5)
+        #expect(session.screen == .over)
+        #expect(session.isNewRecord)
+        #expect(session.score.points > 0)
+        #expect(session.record == session.score.points)
+        #expect(defaults.integer(forKey: "tetris_high_score") == session.score.points)
+        // La siguiente partida, peor, ya no es récord.
+        session.start()
+        #expect(!session.isNewRecord)
+        #expect(session.record == defaults.integer(forKey: "tetris_high_score"))
+    }
+
     @Test("El récord usa la clave de la 1.0 y solo sube")
     func recordKey() async throws {
         let defaults = UserDefaults.standard
