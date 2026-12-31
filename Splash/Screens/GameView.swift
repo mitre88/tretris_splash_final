@@ -241,7 +241,7 @@ private struct BannerView: View {
                 .font(.system(.title3, design: .rounded, weight: .heavy))
                 .foregroundStyle(.white)
                 .lineLimit(1)
-                .minimumScaleFactor(0.5)
+                .minimumScaleFactor(0.6)
                 .padding(.horizontal, 18)
                 .padding(.vertical, 12)
                 .background(Palette.ink.opacity(0.82), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
