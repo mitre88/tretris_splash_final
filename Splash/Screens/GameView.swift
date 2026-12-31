@@ -258,6 +258,7 @@ private struct CountdownView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .animation(.snappy(duration: 0.2), value: session.countdown)
+        .accessibilityHidden(session.countdown == nil)
         .accessibilityIdentifier("countdown")
     }
 }

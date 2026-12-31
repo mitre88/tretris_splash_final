@@ -29,7 +29,9 @@ final class GameSession {
     private(set) var banner: Banner?
     private(set) var canHold = true
     private(set) var hold: PieceKind?
-    private(set) var next: PieceKind?
+    /// Columna de la pieza (desde 1) y altura de la pila, para VoiceOver.
+    private(set) var pieceColumn: Int?
+    private(set) var stackHeight = 0
     private(set) var scene: StageScene?
     private(set) var loadFailed = false
 
@@ -318,7 +320,10 @@ final class GameSession {
         if score != engine.score { score = engine.score }
         if hold != engine.hold { hold = engine.hold }
         if canHold != engine.canHold { canHold = engine.canHold }
-        if next != engine.queue.first { next = engine.queue.first }
+        let column = engine.piece?.cells.map(\.column).min().map { $0 + 1 }
+        if pieceColumn != column { pieceColumn = column }
+        let height = (0..<Board.columns).map { engine.board.height(ofColumn: $0) }.max() ?? 0
+        if stackHeight != height { stackHeight = height }
     }
 
     private func saveRecord() {
@@ -353,10 +358,7 @@ final class GameSession {
 
     /// Resumen del tablero para VoiceOver.
     var boardSummary: String {
-        let tallest = (0..<Board.columns).map { engine.board.height(ofColumn: $0) }.max() ?? 0
-        guard let piece = engine.piece, let column = piece.cells.map(\.column).min() else {
-            return String(localized: "Stack height \(tallest)")
-        }
-        return String(localized: "Piece at column \(column + 1). Stack height \(tallest)")
+        guard let pieceColumn else { return String(localized: "Stack height \(stackHeight)") }
+        return String(localized: "Piece at column \(pieceColumn). Stack height \(stackHeight)")
     }
 }

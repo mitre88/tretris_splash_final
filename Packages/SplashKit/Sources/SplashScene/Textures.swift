@@ -144,7 +144,7 @@ enum Textures {
         func streak(_ u: Float, _ v: Float) -> Float {
             0.35 + noise(u, v, cells: 2, seed: 5) * 0.2 + hash(0, Int(v * Float(size)), 17) * 0.25 + noise(0.5, v, cells: size / 4, seed: 19) * 0.2
         }
-        let color = Pixels(size, size) { u, v in SIMD4(simd_mix(rgb(0xD98A12), rgb(0xFFC04A), SIMD3(repeating: streak(u, v))), 1) }
+        let color = Pixels(size, size) { u, v in SIMD4(simd_mix(rgb(0xE39A1C), rgb(0xFFCB5C), SIMD3(repeating: streak(u, v))), 1) }
         let rough = Pixels(size, size) { u, v in SIMD4(SIMD3(repeating: 0.16 + 0.24 * streak(u, v)), 1) }
         return (color.image(), rough.image(linear: true))
     }
@@ -230,7 +230,7 @@ enum Textures {
                     window(shift - 0.72, 0.15, 0.06, 0.40, SIMD3(2.4, 2.8, 3.2))
                 }
                 // Frente a la cámara hay un degradado claro: es lo que reflejan los metales puestos de plano.
-                c += SIMD3(0.55, 0.52, 0.48) * exp(-pow((latitude - 0.10) / 0.22, 2))
+                c += SIMD3(1.7, 1.6, 1.45) * exp(-pow((latitude - 0.02) / 0.13, 2))
                 c *= 1 - 0.6 * (1 - simd_smoothstep(0, 0.10, abs(latitude + 0.34)))
                 let i = (y * width + x) * 4
                 values[i] = c.x

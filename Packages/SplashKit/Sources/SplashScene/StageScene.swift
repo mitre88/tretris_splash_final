@@ -132,14 +132,14 @@ public final class StageScene {
         bed.position.z = -0.01 * u
         world.addChild(bed)
         caustics = ModelEntity(mesh: .generatePlane(width: 10 * u, height: 20 * u), materials: [workshop.caustics])
-        caustics.position.z = 0.02 * u
+        caustics.position.z = 0.03 * u
         world.addChild(caustics)
 
         world.addChild(stack)
         world.addChild(debris.root)
         ghost.addChild(ghostLine)
         ghost.addChild(ghostFill)
-        ghost.position.z = 0.05 * u
+        ghost.position.z = 0.10 * u
         ghost.isEnabled = false
         world.addChild(ghost)
 
@@ -250,7 +250,7 @@ public final class StageScene {
             * simd_quatf(angle: view.pitch.value + (reducesEffects ? 0 : nod.value * 0.010), axis: SIMD3(1, 0, 0))
         camera.orientation = spin
         camera.position = target + spin.act(SIMD3(0, 0, distance))
-        var lens = PerspectiveCameraComponent(near: 0.05, far: 20, fieldOfViewInDegrees: 2 * atan(height / 2 / distance) * 180 / .pi)
+        var lens = PerspectiveCameraComponent(near: distance * 0.3, far: distance * 3, fieldOfViewInDegrees: 2 * atan(height / 2 / distance) * 180 / .pi)
         lens.fieldOfViewOrientation = .vertical
         camera.components.set(lens)
     }
@@ -396,7 +396,7 @@ public final class StageScene {
         guard let index = ripples.indices.max(by: { ripples[$0].age < ripples[$1].age }) else { return }
         ripples[index].age = 0
         ripples[index].size = size
-        ripples[index].entity.position = SIMD3(point.x - 5, point.y - 10, 0.03) * Workshop.unit
+        ripples[index].entity.position = SIMD3(point.x - 5, point.y - 10, 0.06) * Workshop.unit
         ripples[index].entity.isEnabled = true
     }
 

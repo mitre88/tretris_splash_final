@@ -112,7 +112,7 @@ public struct StageLayout: Equatable, Sendable {
 
     private mutating func layOutTall(_ safe: CGRect) {
         let gap: CGFloat = 20
-        let side: CGFloat = 16
+        let side: CGFloat = 20
         let statusHeight: CGFloat = 54
         let controlHeight = min(76, safe.height * 0.1)
         let railWidth = max(60, min(110, safe.width * 0.17))
