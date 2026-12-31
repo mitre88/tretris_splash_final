@@ -69,7 +69,7 @@ if mode == "icono" {
     // Las piezas de verdad, en primer plano, saliendo del agua.
     var board = Board()
     let placed: [(PieceKind, Int, Int, Int)] = [
-        (.stepLeft, 1, 2, 0), (.hookRight, 3, 4, 0), (.bar, 1, -1, 0), (.stepRight, 1, 5, 2), (.tee, 1, 5, 0)
+        (.stepLeft, 1, 2, 0), (.hookRight, 3, 4, 0), (.bar, 1, 0, 0), (.stepRight, 1, 5, 2), (.tee, 1, 5, 0)
     ]
     for (id, (kind, turns, column, row)) in placed.enumerated() {
         for cell in kind.cells(turns: turns) { board.set(Tile(kind: kind, partID: id + 1), at: cell + Cell(column, row)) }
@@ -78,7 +78,7 @@ if mode == "icono" {
     scene.reset(to: GameEngine(generator: SeededGenerator(seed: 1), board: board))
     let cell = width / 6.5
     scene.apply(
-        StageFraming(size: CGSize(width: width, height: height), board: CGRect(x: width / 2 - cell * 4.6, y: height / 2 + cell * 2.45 - cell * 20, width: cell * 10, height: cell * 20), yaw: -17, pitch: 15),
+        StageFraming(size: CGSize(width: width, height: height), board: CGRect(x: width / 2 - cell * 4.95, y: height / 2 + cell * 2.45 - cell * 20, width: cell * 10, height: cell * 20), yaw: -17, pitch: 15),
         animated: false
     )
     let camera = try Camera(scene: scene, width: Int(width), height: Int(height))

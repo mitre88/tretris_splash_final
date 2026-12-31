@@ -91,10 +91,10 @@ public struct StageLayout: Equatable, Sendable {
             let zone = Self.roomy(safe, in: size)
             card = zone.insetBy(dx: 16, dy: 12)
             menu = card
-            // Entre el título y los botones.
-            let room = CGRect(x: zone.minX, y: zone.minY + 88, width: zone.width, height: zone.height - 88 - 215)
-            let height = max(120, min(room.height * 0.9, zone.width * 1.25))
-            showcase = CGRect(x: room.midX - height / 4, y: room.midY - height * 0.48, width: height / 2, height: height)
+            // Plano cercano: se ve la pila completa y la parte alta se pierde detrás del título.
+            let bottom = zone.maxY - 225
+            let width = min(zone.width * 0.76, (bottom - safe.minY) * 0.78)
+            showcase = CGRect(x: zone.midX - width / 2, y: bottom - width * 2, width: width, height: width * 2)
         case .panels:
             let start = (fold?.maxX ?? size.width / 2) + 8
             card = CGRect(x: start, y: safe.minY, width: safe.maxX - start, height: safe.height).insetBy(dx: 12, dy: 12)

@@ -3,6 +3,8 @@ import SwiftUI
 
 enum Palette {
     static let deck = Color(hex: 0x0E3947)
+    /// El mismo tono, ya iluminado, que tiene la terraza en la escena.
+    static let stageDeck = Color(hex: 0x2F5567)
     static let ink = Color(hex: 0x082B38)
     static let tile = Color(hex: 0xF7FBFA)
     static let tileEdge = Color(hex: 0xA9C7CB)

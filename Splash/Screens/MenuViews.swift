@@ -4,6 +4,7 @@ import SwiftUI
 struct HomeView: View {
     let area: CGRect
     let isWide: Bool
+    let screen: CGSize
     @Environment(GameSession.self) private var session
     @State private var showsSettings = false
 
@@ -38,6 +39,17 @@ struct HomeView: View {
         .padding(.vertical, 12)
         .frame(width: area.width, height: area.height)
         .offset(x: area.minX, y: area.minY)
+        .background(alignment: .topLeading) {
+            if !isWide {
+                // El tablero de exhibición sale de la sombra, detrás del título.
+                LinearGradient(
+                    stops: [.init(color: Palette.stageDeck, location: 0.55), .init(color: Palette.stageDeck.opacity(0), location: 1)],
+                    startPoint: .top, endPoint: .bottom
+                )
+                .frame(width: screen.width, height: area.minY + 150)
+                .allowsHitTesting(false)
+            }
+        }
         .sheet(isPresented: $showsSettings) { SettingsView() }
     }
 }

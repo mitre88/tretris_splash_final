@@ -44,6 +44,17 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "D9ED5B2F46BBDCCF881AC913"
+               BuildableName = "TetrisSplashTests.xctest"
+               BlueprintName = "TetrisSplashTests"
+               ReferencedContainer = "container:TetrisSplash.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "SplashCoreTests"
                BuildableName = "SplashCoreTests"
                BlueprintName = "SplashCoreTests"

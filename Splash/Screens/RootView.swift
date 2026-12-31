@@ -43,7 +43,7 @@ struct RootView: View {
         ZStack(alignment: .topLeading) {
             switch session.screen {
             case .home:
-                HomeView(area: layout.menu, isWide: layout.mode == .panels || layout.mode == .laptop)
+                HomeView(area: layout.menu, isWide: layout.mode == .panels || layout.mode == .laptop, screen: layout.size)
                     .transition(.opacity)
             case .playing:
                 GameView(layout: layout)

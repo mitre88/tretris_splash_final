@@ -73,6 +73,20 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
 
+  TetrisSplashTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SplashTests
+    dependencies:
+      - target: TetrisSplash
+      - package: SplashKit
+        product: SplashCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mitre88.tetrissplash.tests
+        GENERATE_INFOPLIST_FILE: YES
+
 schemes:
   TetrisSplash:
     build:
@@ -83,6 +97,7 @@ schemes:
     test:
       config: Debug
       targets:
+        - TetrisSplashTests
         - package: SplashKit/SplashCoreTests
     profile:
       config: Medicion
