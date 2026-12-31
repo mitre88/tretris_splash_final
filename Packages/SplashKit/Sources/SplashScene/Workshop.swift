@@ -224,6 +224,8 @@ final class Workshop {
             var m = UnlitMaterial(applyPostProcessToneMap: false)
             m.color = .init(tint: color(tint), texture: try texture(image, .color))
             m.blending = .transparent(opacity: .init(floatLiteral: alpha))
+            // Los velos de luz y agua se enciman: si escribieran profundidad se recortarían entre sí.
+            m.writesDepth = false
             return m
         }
         caustics = try unlit(set.caustics)

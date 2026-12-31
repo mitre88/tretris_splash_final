@@ -145,7 +145,7 @@ public final class StageScene {
         ghost.addChild(ghostEdge)
         ghostLine.position.z = 0.03 * u
         ghostEdge.position.z = -0.02 * u
-        ghost.position.z = 0.10 * u
+        ghost.position.z = 0.14 * u
         ghost.isEnabled = false
         world.addChild(ghost)
 
@@ -404,7 +404,7 @@ public final class StageScene {
         guard let index = ripples.indices.max(by: { ripples[$0].age < ripples[$1].age }) else { return }
         ripples[index].age = 0
         ripples[index].size = size
-        ripples[index].entity.position = SIMD3(point.x - 5, point.y - 10, 0.06) * Workshop.unit
+        ripples[index].entity.position = SIMD3(point.x - 5, point.y - 10, 0.055 + Float(index) * 0.01) * Workshop.unit
         ripples[index].entity.isEnabled = true
     }
 
