@@ -48,6 +48,7 @@ final class GameSession {
     @ObservationIgnored private let haptics = Haptics()
     #if DEBUG || MEDICION
     @ObservationIgnored var demo: DemoMode?
+    @ObservationIgnored private(set) var loadSeconds = 0.0
     #endif
 
     static let countdownStep = 0.55
@@ -55,11 +56,15 @@ final class GameSession {
     func load() async {
         guard scene == nil else { return }
         do {
+            #if DEBUG || MEDICION
+            let began = Date.now
+            #endif
             let scene = try await StageScene.load()
             scene.onImpact = { [weak self] kind, strength in self?.felt(kind, strength) }
             scene.onShatter = { [weak self] clear in self?.shattered(clear) }
             self.scene = scene
             #if DEBUG || MEDICION
+            loadSeconds = Date.now.timeIntervalSince(began)
             demo = DemoMode()
             if let demo {
                 demo.prepare(self)
@@ -125,6 +130,9 @@ final class GameSession {
     /// La pantalla cambió de forma: la partida espera quieta mientras todo se acomoda.
     func stageChanged() {
         guard screen == .playing, !isPaused, overDelay == nil else { return }
+        #if DEBUG || MEDICION
+        if demo?.isFrozen == true { return }
+        #endif
         held.removeAll()
         engine.isSoftDropping = false
         beginCountdown()
@@ -185,11 +193,18 @@ final class GameSession {
     func tick(_ delta: Double) {
         guard let scene else { return }
         let dt = min(delta, 0.05)
+        #if DEBUG || MEDICION
+        let began = ContinuousClock.now
+        defer { demo?.finishFrame(self, scene: scene, cost: (ContinuousClock.now - began) / .seconds(1)) }
+        #endif
         scene.reducesEffects = settings.reducedEffects || UIAccessibility.isReduceMotionEnabled
         #if DEBUG || MEDICION
         if let demo {
             demo.tick(self, scene: scene, delta: delta)
-            if demo.isFrozen { return }
+            if demo.isFrozen {
+                scene.update(dt)
+                return
+            }
         }
         #endif
         switch screen {

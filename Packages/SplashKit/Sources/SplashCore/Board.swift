@@ -2,6 +2,11 @@
 public struct Tile: Equatable, Sendable {
     public let kind: PieceKind
     public var partID: Int
+
+    public init(kind: PieceKind, partID: Int) {
+        self.kind = kind
+        self.partID = partID
+    }
 }
 
 /// Trozo continuo de una pieza ya fijada.

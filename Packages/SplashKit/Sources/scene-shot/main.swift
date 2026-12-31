@@ -1,5 +1,5 @@
 // Herramienta de Mac: dibuja la escena real fuera de pantalla para revisarla sin simulador.
-// Uso: scene-shot <partida|limpieza|inicio> <ancho> <alto> <salida.png>
+// Uso: scene-shot <partida|limpieza|inicio|icono> <ancho> <alto> <salida.png>
 import AppKit
 import CoreGraphics
 import Metal
@@ -20,6 +20,7 @@ struct Camera {
         renderer.entities.append(scene.root)
         renderer.activeCamera = scene.camera
         renderer.lighting.resource = scene.environment
+        renderer.cameraSettings.isToneMappingEnabled = true
         renderer.cameraSettings.colorBackground = .color(CGColor(gray: 0, alpha: 1))
         let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm_srgb, width: width, height: height, mipmapped: false)
         d.usage = [.renderTarget, .shaderRead]
@@ -54,7 +55,7 @@ struct Camera {
 
 let arguments = CommandLine.arguments
 guard arguments.count >= 5, let width = Double(arguments[2]), let height = Double(arguments[3]) else {
-    fatalError("uso: scene-shot <partida|limpieza|inicio> <ancho> <alto> <salida.png>")
+    fatalError("uso: scene-shot <partida|limpieza|inicio|icono> <ancho> <alto> <salida.png>")
 }
 let mode = arguments[1], path = arguments[4]
 
@@ -63,6 +64,35 @@ let layout = StageLayout(size: CGSize(width: width, height: height), insets: Sta
 var framing = StageFraming(layout)
 if mode == "inicio" { framing = StageFraming(size: layout.size, board: layout.board, yaw: -24, pitch: -14) }
 scene.apply(framing, animated: false)
+
+if mode == "icono" {
+    // Las piezas de verdad, en primer plano, saliendo del agua.
+    var board = Board()
+    let placed: [(PieceKind, Int, Int, Int)] = [
+        (.stepLeft, 1, 2, 0), (.hookRight, 3, 4, 0), (.bar, 1, -1, 0), (.stepRight, 1, 5, 2), (.tee, 1, 5, 0)
+    ]
+    for (id, (kind, turns, column, row)) in placed.enumerated() {
+        for cell in kind.cells(turns: turns) { board.set(Tile(kind: kind, partID: id + 1), at: cell + Cell(column, row)) }
+    }
+    scene.showsLanding = false
+    scene.reset(to: GameEngine(generator: SeededGenerator(seed: 1), board: board))
+    let cell = width / 6.5
+    scene.apply(
+        StageFraming(size: CGSize(width: width, height: height), board: CGRect(x: width / 2 - cell * 4.6, y: height / 2 + cell * 2.45 - cell * 20, width: cell * 10, height: cell * 20), yaw: -17, pitch: 15),
+        animated: false
+    )
+    let camera = try Camera(scene: scene, width: Int(width), height: Int(height))
+    for frame in 0..<40 {
+        if frame == 22 {
+            scene.splash(at: SIMD3(-1.6, -5.6, 0.9), count: 26, energy: 1.25)
+            scene.splash(at: SIMD3(0.6, -6.4, 0.9), count: 26, energy: 1.15)
+        }
+        scene.update(1.0 / 60)
+        try await camera.frame(1.0 / 60)
+    }
+    try camera.save(path)
+    exit(0)
+}
 
 var engine = GameEngine(generator: SeededGenerator(seed: 11))
 var player = AutoPlayer(pace: 0.05, huntsBigWaves: true)

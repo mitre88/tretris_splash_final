@@ -37,6 +37,8 @@ public final class StageScene {
     public var environment: EnvironmentResource { workshop.environment }
     /// Sin sacudidas, sin inclinación y con menos restos.
     public var reducesEffects = false
+    /// Contorno del sitio donde caerá la pieza.
+    public var showsLanding = true
     /// Se llama cuando una pieza toca fondo de verdad en pantalla, para acompasar sonido y vibración.
     public var onImpact: ((PieceKind, Double) -> Void)?
     public var onShatter: ((RowClear) -> Void)?
@@ -259,6 +261,7 @@ public final class StageScene {
 
     /// Deja la escena idéntica al motor, sin animaciones pendientes.
     public func reset(to engine: GameEngine) {
+        isFrozen = false
         scheduled.removeAll()
         pendingClear = nil
         active?.root.removeFromParent()
@@ -336,7 +339,7 @@ public final class StageScene {
     }
 
     private func updateGhost(_ engine: GameEngine) {
-        guard let landing = engine.landing, let piece = engine.piece, landing.origin.row < piece.origin.row else {
+        guard showsLanding, let landing = engine.landing, let piece = engine.piece, landing.origin.row < piece.origin.row else {
             ghost.isEnabled = false
             return
         }
@@ -520,21 +523,36 @@ public final class StageScene {
         slots[0].holder.components.set(OpacityComponent(opacity: engine.canHold ? 1 : 0.45))
     }
 
+    /// Salpicadura suelta, en casillas desde el centro del tablero.
+    public func splash(at point: SIMD3<Float>, count: Int, energy: Float) { debris.splash(at: point, count: count, energy: energy) }
+
     /// Comprueba que lo dibujado coincide con el tablero. Solo lo usan las pruebas y la medición.
     public func matches(_ engine: GameEngine) -> Bool {
-        guard pendingClear == nil, cut.isEmpty else { return true }
+        // Durante la limpieza el dibujo ya rompió las filas que el motor todavía guarda.
+        guard engine.phase == .falling, pendingClear == nil, cut.isEmpty else { return true }
         let drawn = Dictionary(uniqueKeysWithValues: parts.map { ($0.key, Set($0.value.cells)) })
         return drawn == Dictionary(uniqueKeysWithValues: engine.board.parts.map { ($0.id, Set($0.cells)) })
     }
 
     /// Detiene los cuerpos en el aire para poder fotografiarlos.
-    public func freeze() { debris.freeze() }
+    /// La cámara y las bandejas siguen acomodándose a la pantalla.
+    public func freeze() {
+        isFrozen = true
+        debris.freeze()
+    }
+
+    private var isFrozen = false
 
     // MARK: Cada fotograma
 
     public func update(_ seconds: Double) {
-        clock += seconds
         let dt = Float(seconds)
+        updateSlots(dt)
+        guard !isFrozen else {
+            updateView(dt)
+            return
+        }
+        clock += seconds
         while let index = scheduled.firstIndex(where: { $0.time <= clock }) { scheduled.remove(at: index).action() }
 
         active?.update(dt)
@@ -547,12 +565,7 @@ public final class StageScene {
         nod.advance(dt)
         stack.position.y = reducesEffects ? 0 : simd_clamp(shake.value, -0.4, 0.4) * 0.35 * Workshop.unit
 
-        view.scale.advance(dt)
-        view.x.advance(dt)
-        view.y.advance(dt)
-        view.yaw.advance(dt)
-        view.pitch.advance(dt)
-        placeCamera()
+        updateView(dt)
 
         for index in ripples.indices where ripples[index].age < 0.6 {
             ripples[index].age += dt
@@ -579,6 +592,18 @@ public final class StageScene {
                 caustics.model?.materials = [workshop.moveCaustics(to: SIMD2(t * 0.012 + 0.02 * sin(t * 0.5), t * 0.008 + 0.02 * cos(t * 0.37)))]
             }
         }
+    }
+
+    private func updateView(_ dt: Float) {
+        view.scale.advance(dt)
+        view.x.advance(dt)
+        view.y.advance(dt)
+        view.yaw.advance(dt)
+        view.pitch.advance(dt)
+        placeCamera()
+    }
+
+    private func updateSlots(_ dt: Float) {
         for slot in slots where slot.root.isEnabled {
             slot.x.advance(dt)
             slot.y.advance(dt)

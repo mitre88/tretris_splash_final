@@ -67,7 +67,12 @@ final class DemoMode {
                 scene.freeze()
             }
         }
-        if scenario == .auto { meter.record(delta, session: session, scene: scene, finished: elapsed >= seconds) }
+    }
+
+    /// Después de que la escena consumió el fotograma. `cost` es lo que tardó nuestro código.
+    func finishFrame(_ session: GameSession, scene: StageScene, cost: Double) {
+        guard scenario == .auto else { return }
+        meter.record(cost, session: session, scene: scene, finished: elapsed >= seconds)
     }
 }
 
@@ -75,6 +80,7 @@ final class DemoMode {
 @MainActor
 private struct Meter {
     private var deltas: [Double] = []
+    private var costs: [Double] = []
     private var last: CFTimeInterval?
     private var peak = 0.0
     private var start = 0.0
@@ -82,11 +88,12 @@ private struct Meter {
     private var mismatches = 0
     private var isDone = false
 
-    mutating func record(_ delta: Double, session: GameSession, scene: StageScene, finished: Bool) {
+    mutating func record(_ cost: Double, session: GameSession, scene: StageScene, finished: Bool) {
         guard !isDone else { return }
         let now = CACurrentMediaTime()
         if let last { deltas.append(now - last) }
         last = now
+        costs.append(cost)
         maximumBodies = max(maximumBodies, scene.bodyCount)
         if !scene.matches(session.engine) { mismatches += 1 }
         if deltas.count % 30 == 1 {
@@ -98,11 +105,14 @@ private struct Meter {
         isDone = true
         let sorted = deltas.sorted()
         let total = deltas.reduce(0, +)
+        let work = costs.sorted()
         func percentile(_ p: Double) -> Double { sorted[min(sorted.count - 1, Int(Double(sorted.count) * p))] * 1000 }
         let report: [String: Any] = [
             "segundos": total, "fotogramas": deltas.count, "fps": Double(deltas.count) / total,
             "p50_ms": percentile(0.5), "p95_ms": percentile(0.95), "p99_ms": percentile(0.99), "maximo_ms": percentile(1),
             "tardios_25ms": deltas.count { $0 > 0.025 }, "tardios_50ms": deltas.count { $0 > 0.05 },
+            "codigo_p50_ms": work[work.count / 2] * 1000, "codigo_p99_ms": work[Int(Double(work.count) * 0.99)] * 1000,
+            "codigo_maximo_ms": (work.last ?? 0) * 1000, "carga_escena_ms": session.loadSeconds * 1000,
             "memoria_inicio_MB": start, "memoria_pico_MB": peak, "memoria_final_MB": Self.footprint(),
             "cuerpos_maximo": maximumBodies, "desajustes_tablero": mismatches,
             "piezas": session.engine.score.pieces, "filas": session.engine.score.rows, "cuatro_filas": session.engine.score.bigWaves

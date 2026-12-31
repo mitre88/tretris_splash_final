@@ -88,10 +88,13 @@ public struct StageLayout: Equatable, Sendable {
     private mutating func layOutScreens(_ safe: CGRect) {
         switch mode {
         case .tall, .rail:
-            card = safe.insetBy(dx: 16, dy: 12)
+            let zone = Self.roomy(safe, in: size)
+            card = zone.insetBy(dx: 16, dy: 12)
             menu = card
-            let height = min(safe.height * 0.62, safe.width * 1.25)
-            showcase = CGRect(x: safe.midX - height / 4, y: safe.minY + safe.height * 0.47 - height / 2, width: height / 2, height: height)
+            // Entre el título y los botones.
+            let room = CGRect(x: zone.minX, y: zone.minY + 88, width: zone.width, height: zone.height - 88 - 215)
+            let height = max(120, min(room.height * 0.9, zone.width * 1.25))
+            showcase = CGRect(x: room.midX - height / 4, y: room.midY - height * 0.48, width: height / 2, height: height)
         case .panels:
             let start = (fold?.maxX ?? size.width / 2) + 8
             card = CGRect(x: start, y: safe.minY, width: safe.maxX - start, height: safe.height).insetBy(dx: 12, dy: 12)
@@ -126,43 +129,70 @@ public struct StageLayout: Equatable, Sendable {
         status = CGRect(x: x, y: safe.minY, width: group - 52, height: statusHeight)
         controls[.pause] = CGRect(x: x + group - 46, y: safe.minY + (statusHeight - 46) / 2, width: 46, height: 46)
         let rail = CGRect(x: board.maxX + gap, y: top, width: railWidth, height: board.height)
-        stackSlots(in: rail, columns: 1, gap: 8)
+        stackSlots(in: rail, gap: 8)
         let bar = CGRect(x: 12, y: safe.maxY - controlHeight, width: safe.width - 24, height: controlHeight)
         placeRow([.left, .right, .down, .turn, .drop], in: bar, gap: 8)
+    }
+
+    /// En el Duo cerrado la cámara y el estado ocupan una columna a la derecha. Debajo de la cámara esa
+    /// columna queda libre durante la partida y ahí caben la cola y los botones.
+    private static func roomy(_ safe: CGRect, in size: CGSize) -> CGRect {
+        guard size.width - safe.maxX > 40 else { return safe }
+        let top = max(safe.minY, 78)
+        return CGRect(x: safe.minX, y: top, width: size.width - safe.minX - 4, height: safe.maxY - top)
     }
 
     private mutating func layOutRail(_ safe: CGRect) {
         let margin: CGFloat = max(16, safe.width * 0.025)
         let area = safe.insetBy(dx: margin, dy: min(margin, 14))
-        let minimumRail: CGFloat = max(120, min(280, safe.width * 0.32))
-        let cell = Self.cell(width: area.width - margin - minimumRail, height: area.height)
-        let railWidth = min(max(minimumRail, area.width - margin - cell * 10), minimumRail * 1.15)
+        let below = Self.roomy(safe, in: size)
+        let right = max(area.maxX, below.maxX - 10)
+        let width = right - area.minX
+        let minimumRail: CGFloat = max(120, min(280, width * 0.31))
+        let cell = Self.cell(width: width - margin - minimumRail, height: area.height)
+        let railWidth = min(max(minimumRail, width - margin - cell * 10), minimumRail * 1.15)
         let group = cell * 10 + margin + railWidth
-        let x = area.midX - group / 2
+        let x = area.minX + (width - group) / 2
         let top = area.midY - cell * 10
         board = CGRect(x: x, y: top, width: cell * 10, height: cell * 20)
 
-        let rail = CGRect(x: board.maxX + margin, y: top, width: railWidth, height: board.height)
+        let railTop = below == safe ? top : max(top, below.minY)
+        let rail = CGRect(x: board.maxX + margin, y: railTop, width: railWidth, height: board.maxY - railTop)
         let gap: CGFloat = 8
-        let button = min(96, (railWidth - gap) / 2)
+        let button = min(96, (railWidth - gap) / 2, rail.height * 0.135)
         let controlsHeight = button * 3 + gap * 2
-        let statusHeight = min(150, max(96, rail.height * 0.17))
+        let statusHeight = min(150, max(62, rail.height * 0.13))
         controls[.pause] = CGRect(x: rail.maxX - 44, y: rail.minY, width: 44, height: 44)
-        status = CGRect(x: rail.minX, y: rail.minY, width: railWidth, height: statusHeight)
-        let slots = CGRect(
-            x: rail.minX, y: status.maxY + gap, width: railWidth,
-            height: rail.height - statusHeight - controlsHeight - gap * 3
+        status = CGRect(x: rail.minX, y: rail.minY, width: railWidth - 48, height: statusHeight)
+        pairedSlots(
+            in: CGRect(
+                x: rail.minX, y: status.maxY + gap, width: railWidth,
+                height: rail.height - statusHeight - controlsHeight - gap * 3
+            ),
+            gap: gap
         )
-        stackSlots(in: slots, columns: 2, gap: gap)
         let base = rail.maxY - controlsHeight
-        let left = rail.midX - gap / 2 - button
-        let right = rail.midX + gap / 2
+        let column = (railWidth - gap) / 2
         // El pulgar derecho llega primero a girar y soltar.
-        controls[.left] = CGRect(x: left, y: base, width: button, height: button)
-        controls[.right] = CGRect(x: right, y: base, width: button, height: button)
-        controls[.down] = CGRect(x: left, y: base + button + gap, width: button, height: button)
-        controls[.turn] = CGRect(x: right, y: base + button + gap, width: button, height: button)
-        controls[.drop] = CGRect(x: left, y: base + (button + gap) * 2, width: button * 2 + gap, height: button)
+        controls[.left] = CGRect(x: rail.minX, y: base, width: column, height: button)
+        controls[.right] = CGRect(x: rail.minX + column + gap, y: base, width: column, height: button)
+        controls[.down] = CGRect(x: rail.minX, y: base + button + gap, width: column, height: button)
+        controls[.turn] = CGRect(x: rail.minX + column + gap, y: base + button + gap, width: column, height: button)
+        controls[.drop] = CGRect(x: rail.minX, y: base + (button + gap) * 2, width: railWidth, height: button)
+    }
+
+    /// HOLD y la siguiente arriba, más altas; las otras cuatro debajo, de dos en dos.
+    private mutating func pairedSlots(in area: CGRect, gap: CGFloat) {
+        let width = (area.width - gap) / 2
+        let small = min(width * 0.86, (area.height - gap * 2) * 0.29)
+        let tall = min(width * 1.1, area.height - gap * 2 - small * 2)
+        let top = area.minY + max(0, area.height - tall - small * 2 - gap * 2) / 2
+        func frame(_ column: Int, _ y: CGFloat, _ height: CGFloat) -> CGRect {
+            CGRect(x: area.minX + CGFloat(column) * (width + gap), y: y, width: width, height: height)
+        }
+        hold = frame(0, top, tall)
+        let second = top + tall + gap, third = second + small + gap
+        queue = [frame(1, top, tall), frame(0, second, small), frame(1, second, small), frame(0, third, small), frame(1, third, small)]
     }
 
     private mutating func layOutPanels(_ safe: CGRect, _ line: CGRect) {
@@ -235,19 +265,13 @@ public struct StageLayout: Equatable, Sendable {
         max(8, min(width / CGFloat(Board.columns), height / CGFloat(Board.visibleRows)))
     }
 
-    /// HOLD primero y la cola después, repartidos en columnas.
-    private mutating func stackSlots(in area: CGRect, columns: Int, gap: CGFloat) {
+    /// HOLD primero y la cola después, en una columna.
+    private mutating func stackSlots(in area: CGRect, gap: CGFloat) {
         let count = GameEngine.queueLength + 1
-        let rows = (count + columns - 1) / columns
-        let width = (area.width - gap * CGFloat(columns - 1)) / CGFloat(columns)
-        let height = min(width * 1.15, (area.height - gap * CGFloat(rows - 1)) / CGFloat(rows))
-        let spread = rows > 1 ? min(gap * 2, (area.height - height * CGFloat(rows)) / CGFloat(rows - 1)) : 0
-        let frames = (0..<count).map { index in
-            CGRect(
-                x: area.minX + CGFloat(index % columns) * (width + gap),
-                y: area.minY + CGFloat(index / columns) * (height + spread),
-                width: width, height: height
-            )
+        let height = min(area.width * 1.15, (area.height - gap * CGFloat(count - 1)) / CGFloat(count))
+        let spread = min(gap * 2, (area.height - height * CGFloat(count)) / CGFloat(count - 1))
+        let frames = (0..<count).map {
+            CGRect(x: area.minX, y: area.minY + CGFloat($0) * (height + spread), width: area.width, height: height)
         }
         hold = frames[0]
         queue = Array(frames.dropFirst())

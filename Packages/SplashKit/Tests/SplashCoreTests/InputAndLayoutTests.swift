@@ -56,7 +56,7 @@ struct LayoutTests {
         Screen("iPhone SE", 375, 667, .tall, insets: StageInsets(top: 20)),
         Screen("iPhone 17 Pro Max", 440, 956, .tall, insets: StageInsets(top: 62, bottom: 34)),
         Screen("iPhone horizontal", 956, 440, .panels, insets: StageInsets(leading: 62, bottom: 21, trailing: 62)),
-        Screen("Duo cerrado", 466, 678, .rail, insets: StageInsets(top: 24, bottom: 20)),
+        Screen("Duo cerrado", 466, 678, .rail, insets: StageInsets(top: 0, bottom: 20, trailing: 84)),
         Screen("Duo abierto", 951, 669, .panels, insets: StageInsets(top: 24, bottom: 20)),
         Screen("Duo como libro", 951, 669, .panels, insets: StageInsets(top: 24, bottom: 20), division: CGRect(x: 455, y: 0, width: 41, height: 669)),
         Screen("Duo portátil", 669, 951, .laptop, insets: StageInsets(top: 24, bottom: 20), division: CGRect(x: 0, y: 455, width: 669, height: 41)),

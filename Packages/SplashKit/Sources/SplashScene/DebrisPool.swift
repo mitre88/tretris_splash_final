@@ -64,6 +64,11 @@ final class DebrisPool {
         }
         for index in 0..<Self.shardLimit {
             let entity = ModelEntity(mesh: workshop.shards[index % workshop.shards.count], materials: [workshop.water])
+            entity.components.set(CollisionComponent(shapes: [Self.shardShape], filter: .init(group: Self.debris, mask: Self.world.union(Self.debris))))
+            var body = PhysicsBodyComponent(shapes: [Self.shardShape], mass: 0.02, material: Self.bouncy, mode: .dynamic)
+            body.linearDamping = 0.1
+            body.angularDamping = 0.2
+            entity.components.set(body)
             entity.isEnabled = false
             root.addChild(entity)
             shards.append(Shard(entity: entity))
@@ -113,11 +118,6 @@ final class DebrisPool {
             ) * u
             entity.orientation = simd_quatf(angle: .random(in: 0...6), axis: simd_normalize(SIMD3(.random(in: 0.1...1), .random(in: 0...1), .random(in: 0...1))))
             entity.scale = SIMD3(repeating: .random(in: 0.75...1.25))
-            entity.components.set(CollisionComponent(shapes: [Self.shardShape], filter: .init(group: Self.debris, mask: Self.world.union(Self.debris))))
-            var body = PhysicsBodyComponent(shapes: [Self.shardShape], mass: 0.02, material: Self.bouncy, mode: .dynamic)
-            body.linearDamping = 0.1
-            body.angularDamping = 0.2
-            entity.components.set(body)
             let spread = (Float(cell.column) - 4.5) * 0.11
             entity.components.set(PhysicsMotionComponent(
                 linearVelocity: SIMD3(spread + .random(in: -0.35...0.35), .random(in: 0.15...1.15), .random(in: 0.35...1.25)) * energy,
@@ -146,6 +146,9 @@ final class DebrisPool {
     }
 
     func clear() {
+        for shard in shards where shard.entity.components[PhysicsBodyComponent.self]?.mode == .static {
+            shard.entity.components[PhysicsBodyComponent.self]?.mode = .dynamic
+        }
         for index in shards.indices { retireShard(index) }
         for index in drops.indices {
             drops[index].life = 0
@@ -156,9 +159,6 @@ final class DebrisPool {
     private func retireShard(_ index: Int) {
         shards[index].life = 0
         shards[index].entity.isEnabled = false
-        shards[index].entity.components.remove(PhysicsBodyComponent.self)
-        shards[index].entity.components.remove(PhysicsMotionComponent.self)
-        shards[index].entity.components.remove(CollisionComponent.self)
     }
 
     func update(_ dt: Float) {
