@@ -49,6 +49,7 @@ public final class StageScene {
     private let stack = Entity()
     private let debris: DebrisPool
     private var active: PieceNode?
+    private var followed: FallingPiece?
     private var parts: [Int: PieceNode] = [:]
     /// Trozos que quedaron al romper filas, mientras el tablero todavía no baja.
     private var cut: [Set<Cell>: PieceNode] = [:]
@@ -270,6 +271,7 @@ public final class StageScene {
         pendingClear = nil
         active?.root.removeFromParent()
         active = nil
+        followed = nil
         for node in parts.values { node.root.removeFromParent() }
         for node in cut.values { node.root.removeFromParent() }
         parts.removeAll()
@@ -317,9 +319,24 @@ public final class StageScene {
                 nod.velocity -= 8
             }
         }
-        if let piece = engine.piece { active?.follow(piece) }
+        follow(engine)
+    }
+
+    /// Lleva la pieza que cae a donde dice el motor. Se llama en cada fotograma: la gravedad la mueve sin
+    /// que haya ningún otro suceso.
+    public func follow(_ engine: GameEngine) {
+        guard let piece = engine.piece else {
+            if ghost.isEnabled { ghost.isEnabled = false }
+            return
+        }
+        guard piece != followed else { return }
+        followed = piece
+        active?.follow(piece)
         updateGhost(engine)
     }
+
+    /// Altura a la que se ve la pieza que cae, en casillas desde el fondo.
+    public var drawnPieceHeight: Float? { active.map { $0.root.position.y / Workshop.unit + 10 } }
 
     private func spawn(_ piece: FallingPiece, fromQueue: Bool) {
         // Con HOLD la pieza anterior sale de la escena sin fijarse.
@@ -340,6 +357,7 @@ public final class StageScene {
         }
         stack.addChild(node.root)
         active = node
+        followed = nil
     }
 
     private func updateGhost(_ engine: GameEngine) {
@@ -535,6 +553,7 @@ public final class StageScene {
     public func matches(_ engine: GameEngine) -> Bool {
         // Durante la limpieza el dibujo ya rompió las filas que el motor todavía guarda.
         guard engine.phase == .falling, pendingClear == nil, cut.isEmpty else { return true }
+        if let piece = engine.piece, Set(active?.cells ?? []) != Set(piece.cells) { return false }
         let drawn = Dictionary(uniqueKeysWithValues: parts.map { ($0.key, Set($0.value.cells)) })
         return drawn == Dictionary(uniqueKeysWithValues: engine.board.parts.map { ($0.id, Set($0.cells)) })
     }

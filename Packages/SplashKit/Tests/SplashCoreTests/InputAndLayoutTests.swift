@@ -24,6 +24,22 @@ struct DragTests {
         #expect(dragged.ended(translation: CGSize(width: 40, height: 0), velocity: .zero, location: 0.8) == nil)
     }
 
+    @Test("Un gesto cancelado no contamina el siguiente")
+    func cancelled() {
+        var tracker = DragTracker(cell: 30)
+        tracker.touch(from: CGPoint(x: 10, y: 10))
+        #expect(!tracker.changed(CGSize(width: 95, height: 0)).isEmpty)
+        // El sistema lo cancela: no llega el final. Empieza otro en otro punto.
+        tracker.touch(from: CGPoint(x: 200, y: 80))
+        #expect(tracker.ended(translation: .zero, velocity: .zero, location: 0.8) == .turn(.clockwise))
+        let actions = tracker.changed(CGSize(width: 31, height: 0))
+        #expect(actions == [.move(columns: 1)])
+        // Seguir el mismo gesto no lo reinicia.
+        tracker.touch(from: CGPoint(x: 200, y: 80))
+        let more = tracker.changed(CGSize(width: 32, height: 0))
+        #expect(more.isEmpty)
+    }
+
     @Test("Hacia abajo baja; el golpe rápido suelta; hacia arriba guarda")
     func vertical() {
         var tracker = DragTracker(cell: 30)

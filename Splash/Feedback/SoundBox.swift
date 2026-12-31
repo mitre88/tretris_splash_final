@@ -52,8 +52,8 @@ final class SoundBox {
             engine.connect(voice, to: engine.mainMixerNode, format: format)
             voices.append(voice)
         }
+        // El motor de audio arranca con el primer sonido: con el sonido apagado, nunca.
         engine.mainMixerNode.outputVolume = 0.8
-        resume()
     }
 
     func resume() {

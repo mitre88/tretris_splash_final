@@ -61,11 +61,13 @@ private struct BoardTouchArea: View {
                     DragGesture(minimumDistance: 0)
                         .onChanged { value in
                             var current = tracker ?? DragTracker(cell: cell)
+                            current.touch(from: value.startLocation)
                             for action in current.changed(value.translation) { session.perform(action) }
                             tracker = current
                         }
                         .onEnded { value in
-                            let current = tracker ?? DragTracker(cell: cell)
+                            var current = tracker ?? DragTracker(cell: cell)
+                            current.touch(from: value.startLocation)
                             tracker = nil
                             if let action = current.ended(
                                 translation: value.translation, velocity: value.velocity, location: value.startLocation.x / max(proxy.size.width, 1)

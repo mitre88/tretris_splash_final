@@ -13,11 +13,19 @@ public struct DragTracker: Sendable {
     private enum Axis { case horizontal, vertical }
 
     private let cell: CGFloat
+    private var start: CGPoint?
     private var axis: Axis?
     private var columns = 0
     private var rows = 0
 
     public init(cell: CGFloat) { self.cell = max(cell, 1) }
+
+    /// Cada gesto se reconoce por dónde empezó. Si el sistema canceló el anterior sin avisar, se olvida.
+    public mutating func touch(from point: CGPoint) {
+        guard point != start else { return }
+        self = DragTracker(cell: cell)
+        start = point
+    }
 
     private var slop: CGFloat { min(12, cell * 0.45) }
 

@@ -114,6 +114,70 @@ struct SessionTests {
         #expect(session.engine.piece?.origin.column == moved)
     }
 
+    @Test("La gravedad y «Bajar» se ven: la pieza dibujada desciende sin tocar la pantalla")
+    func gravityIsDrawn() async throws {
+        let session = try await session(GameEngine(generator: SeededGenerator(seed: 9)))
+        run(session, 0.8)
+        var heights = [try #require(session.scene?.drawnPieceHeight)]
+        let first = try #require(session.engine.piece)
+        for _ in 0..<6 {
+            run(session, 1.8)
+            #expect(session.engine.piece?.id == first.id)
+            heights.append(try #require(session.scene?.drawnPieceHeight))
+            #expect(session.scene?.matches(session.engine) == true)
+        }
+        for (before, after) in zip(heights, heights.dropFirst()) { #expect(before - after > 1.5, "\(heights)") }
+        session.press(.down)
+        run(session, 0.5)
+        session.release(.down)
+        run(session, 0.2)
+        #expect(try #require(session.scene?.drawnPieceHeight) < heights.last! - 1)
+    }
+
+    @Test("Irse al inicio o empezar de nuevo no pierde el récord superado", arguments: [true, false])
+    func leavingKeepsRecord(goesHome: Bool) async throws {
+        let defaults = UserDefaults.standard
+        let saved = defaults.integer(forKey: "tetris_high_score")
+        defer { defaults.set(saved, forKey: "tetris_high_score") }
+        defaults.set(5, forKey: "tetris_high_score")
+        let session = try await session(aboutToClear)
+        session.perform(.hardDrop)
+        run(session, 1)
+        let points = session.engine.score.points
+        #expect(points >= 100)
+        session.pause()
+        if goesHome { session.goHome() } else { session.start() }
+        #expect(defaults.integer(forKey: "tetris_high_score") == points)
+        #expect(session.record == points)
+    }
+
+    @Test("Con la app tapada la partida se congela y vuelve con cuenta regresiva")
+    func inactiveFreezes() async throws {
+        let session = try await session(GameEngine(generator: SeededGenerator(seed: 9)))
+        run(session, 1)
+        let before = session.engine
+        session.resignActive()
+        run(session, 3)
+        session.perform(.hardDrop)
+        #expect(session.engine.piece == before.piece && session.engine.board == before.board)
+        #expect(!session.isPaused)
+        session.becomeActive()
+        #expect(session.countdown == 3)
+        run(session, GameSession.countdownStep * 3 + 0.1)
+        session.perform(.hardDrop)
+        #expect(session.engine.score.pieces == 1)
+    }
+
+    @Test("Muchos cambios de tamaño seguidos no alargan la cuenta")
+    func resizingKeepsCountdown() async throws {
+        let session = try await session(GameEngine(generator: SeededGenerator(seed: 9)))
+        for _ in 0..<20 {
+            session.stageChanged()
+            run(session, 0.05)
+        }
+        #expect(session.countdown != 3)
+    }
+
     @Test("Al terminar con récord, la pantalla de fin y lo guardado muestran esos puntos")
     func newRecordOnGameOver() async throws {
         let defaults = UserDefaults.standard

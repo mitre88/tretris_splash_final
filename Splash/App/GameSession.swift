@@ -21,6 +21,8 @@ final class GameSession {
 
     private(set) var screen = Screen.home
     private(set) var isPaused = false
+    /// La app no está al frente: llamada, Centro de control o cambio de app.
+    private(set) var isSuspended = false
     /// Número visible de la cuenta regresiva.
     private(set) var countdown: Int?
     private(set) var score = Score()
@@ -85,6 +87,7 @@ final class GameSession {
     }
 
     func begin(_ engine: GameEngine) {
+        saveRecord()
         self.engine = engine
         screen = .playing
         isPaused = false
@@ -100,6 +103,7 @@ final class GameSession {
     }
 
     func goHome() {
+        saveRecord()
         engine = GameEngine()
         screen = .home
         isPaused = false
@@ -135,7 +139,8 @@ final class GameSession {
         #endif
         held.removeAll()
         engine.isSoftDropping = false
-        beginCountdown()
+        // Al redimensionar una ventana llegan muchos cambios seguidos: la cuenta empieza una sola vez.
+        if countdown == nil { beginCountdown() }
     }
 
     private func beginCountdown() {
@@ -150,13 +155,23 @@ final class GameSession {
         saveRecord()
     }
 
+    /// Mientras algo tapa la app, la partida no avanza.
+    func resignActive() {
+        isSuspended = true
+        held.removeAll()
+        engine.isSoftDropping = false
+    }
+
     func becomeActive() {
-        sounds.resume()
+        if settings.sound { sounds.resume() }
+        guard isSuspended else { return }
+        isSuspended = false
+        if screen == .playing, !isPaused, overDelay == nil { beginCountdown() }
     }
 
     // MARK: Jugadas
 
-    private var acceptsInput: Bool { screen == .playing && !isPaused && countdown == nil }
+    private var acceptsInput: Bool { screen == .playing && !isPaused && !isSuspended && countdown == nil }
 
     func perform(_ action: DragTracker.Action) {
         guard acceptsInput else { return }
@@ -208,6 +223,8 @@ final class GameSession {
         }
         #endif
         switch screen {
+        case _ where isSuspended:
+            break
         case .home:
             demoPlayer.play(&engine, for: dt)
             engine.advance(by: dt)
@@ -271,7 +288,8 @@ final class GameSession {
     func consumeEvents() {
         let events = engine.drainEvents()
         guard !events.isEmpty else {
-            if score.points != engine.score.points { score = engine.score }
+            scene?.follow(engine)
+            publish()
             return
         }
         scene?.handle(events, engine: engine)

@@ -12,9 +12,12 @@ struct SplashApp: App {
                 .preferredColorScheme(.dark)
                 .task { await session.load() }
                 .onChange(of: scenePhase) { _, phase in
-                    // Solo salir de la app pausa. Plegar el Duo no pasa por segundo plano.
-                    if phase == .background { session.enterBackground() }
-                    if phase == .active { session.becomeActive() }
+                    // Salir de la app pausa. Si solo queda tapada, la partida se congela y vuelve con cuenta.
+                    switch phase {
+                    case .active: session.becomeActive()
+                    case .background: session.enterBackground()
+                    default: session.resignActive()
+                    }
                 }
         }
     }
