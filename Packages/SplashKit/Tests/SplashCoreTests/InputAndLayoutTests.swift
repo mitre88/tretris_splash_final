@@ -90,6 +90,10 @@ struct LayoutTests {
         for (control, frame) in layout.controls { #expect(min(frame.width, frame.height) >= 44, "\(control)") }
         #expect(min(layout.hold.width, layout.hold.height) >= 40)
         #expect(layout.status.intersection(layout.board).isNull)
+        for zone in [layout.card, layout.menu, layout.showcase] {
+            #expect(bounds.contains(zone))
+            if let fold = layout.fold { #expect(zone.intersection(fold).isNull || zone.intersection(fold).width * zone.intersection(fold).height < 0.01) }
+        }
         #expect(abs(layout.board.height - layout.board.width * 2) < 0.01)
     }
 

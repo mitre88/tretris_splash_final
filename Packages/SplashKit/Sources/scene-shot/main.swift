@@ -1,1 +1,91 @@
-print("scene-shot")
+// Herramienta de Mac: dibuja la escena real fuera de pantalla para revisarla sin simulador.
+// Uso: scene-shot <partida|limpieza|inicio> <ancho> <alto> <salida.png>
+import AppKit
+import CoreGraphics
+import Metal
+import RealityKit
+import SplashCore
+import SplashScene
+import UniformTypeIdentifiers
+
+@MainActor
+struct Camera {
+    let renderer: RealityRenderer
+    let texture: MTLTexture
+    let device: MTLDevice
+
+    init(scene: StageScene, width: Int, height: Int) throws {
+        device = MTLCreateSystemDefaultDevice()!
+        renderer = try RealityRenderer()
+        renderer.entities.append(scene.root)
+        renderer.activeCamera = scene.camera
+        renderer.lighting.resource = scene.environment
+        renderer.cameraSettings.colorBackground = .color(CGColor(gray: 0, alpha: 1))
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm_srgb, width: width, height: height, mipmapped: false)
+        d.usage = [.renderTarget, .shaderRead]
+        d.storageMode = .shared
+        texture = device.makeTexture(descriptor: d)!
+    }
+
+    func frame(_ dt: Double) async throws {
+        let output = try RealityRenderer.CameraOutput(.singleProjection(colorTexture: texture))
+        try await withCheckedThrowingContinuation { (done: CheckedContinuation<Void, Error>) in
+            do {
+                try renderer.updateAndRender(deltaTime: dt, cameraOutput: output, onComplete: { _ in done.resume() })
+            } catch { done.resume(throwing: error) }
+        }
+    }
+
+    func save(_ path: String) throws {
+        let w = texture.width, h = texture.height
+        var bytes = [UInt8](repeating: 0, count: w * h * 4)
+        texture.getBytes(&bytes, bytesPerRow: w * 4, from: MTLRegionMake2D(0, 0, w, h), mipmapLevel: 0)
+        let info = CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
+        let image = CGImage(
+            width: w, height: h, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: w * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+            bitmapInfo: CGBitmapInfo(rawValue: info), provider: CGDataProvider(data: Data(bytes) as CFData)!, decode: nil,
+            shouldInterpolate: false, intent: .defaultIntent
+        )!
+        let file = CGImageDestinationCreateWithURL(URL(fileURLWithPath: path) as CFURL, UTType.png.identifier as CFString, 1, nil)!
+        CGImageDestinationAddImage(file, image, nil)
+        guard CGImageDestinationFinalize(file) else { fatalError("no se pudo guardar \(path)") }
+    }
+}
+
+let arguments = CommandLine.arguments
+guard arguments.count >= 5, let width = Double(arguments[2]), let height = Double(arguments[3]) else {
+    fatalError("uso: scene-shot <partida|limpieza|inicio> <ancho> <alto> <salida.png>")
+}
+let mode = arguments[1], path = arguments[4]
+
+let scene = try await StageScene.load()
+let layout = StageLayout(size: CGSize(width: width, height: height), insets: StageInsets(top: height > width * 1.6 ? 62 : 10, bottom: 20))
+var framing = StageFraming(layout)
+if mode == "inicio" { framing = StageFraming(size: layout.size, board: layout.board, yaw: -24, pitch: -14) }
+scene.apply(framing, animated: false)
+
+var engine = GameEngine(generator: SeededGenerator(seed: 11))
+var player = AutoPlayer(pace: 0.05, huntsBigWaves: true)
+let step = 1.0 / 60
+var frames = 0
+var shotAt: Int?
+scene.reset(to: engine)
+_ = engine.drainEvents()
+let camera = try Camera(scene: scene, width: Int(width * 2), height: Int(height * 2))
+let started = Date()
+while frames < 6000, !engine.isOver {
+    player.play(&engine, for: step)
+    engine.advance(by: step)
+    let events = engine.drainEvents()
+    scene.handle(events, engine: engine)
+    scene.update(step)
+    for case .clearing(let clear) in events where mode == "limpieza" && clear.isBigWave && shotAt == nil { shotAt = frames + 20 }
+    if mode != "limpieza", engine.score.pieces >= 26, engine.phase == .falling, shotAt == nil { shotAt = frames + 9 }
+    // Solo la limpieza necesita la física corriendo cuadro a cuadro.
+    if shotAt != nil || frames < 3 { try await camera.frame(step) }
+    if let shotAt, frames >= shotAt { break }
+    frames += 1
+}
+try camera.save(path)
+print("cuadros \(frames), piezas \(engine.score.pieces), filas \(engine.score.rows), cuerpos \(scene.bodyCount), coincide \(scene.matches(engine)), \(Date().timeIntervalSince(started)) s")
+exit(0)

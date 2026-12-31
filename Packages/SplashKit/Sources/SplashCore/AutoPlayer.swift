@@ -62,13 +62,12 @@ public struct AutoPlayer: Sendable {
         let used = huntsBigWaves ? Array(heights.dropLast()) : heights
         let bumps = zip(used, used.dropFirst()).reduce(0) { $0 + abs($1.0 - $1.1) }
         let tallest = heights.max() ?? 0
-        var cost = Double(heights.reduce(0, +)) * 0.5 + Double(holes) * 7.5 + Double(bumps) * 0.6
-        cost += Double(max(0, tallest - 14)) * 20
-        if huntsBigWaves, tallest < 13 {
-            cost += cleared == 4 ? -60 : Double(cleared) * 8
-            cost += Double(heights[Board.columns - 1]) * 6
+        var cost = Double(heights.reduce(0, +)) * 0.51 + Double(holes) * 4 + Double(bumps) * 0.35
+        if huntsBigWaves, tallest < 11 {
+            cost += cleared == 4 ? -60 : Double(cleared) * 3
+            cost += Double(heights[Board.columns - 1]) * 4
         } else {
-            cost -= Double(cleared) * 7
+            cost -= Double(cleared) * 4
         }
         return cost
     }

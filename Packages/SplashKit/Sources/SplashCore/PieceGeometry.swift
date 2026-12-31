@@ -20,6 +20,8 @@ public struct Geometry: Sendable {
     public var normals: [SIMD3<Float>] = []
     public var uvs: [SIMD2<Float>] = []
     public var indices: [UInt32] = []
+
+    public init() {}
 }
 
 /// Construye un sólido continuo y biselado a partir de cualquier grupo de casillas conectadas.
@@ -115,7 +117,8 @@ public enum PieceGeometry {
             for (xy, normal) in loop {
                 mesh.positions.append(SIMD3(xy, point.z))
                 mesh.normals.append(simd_normalize(SIMD3(normal * slope.x, slope.y)))
-                mesh.uvs.append(xy + normal * (point.inset - point.z))
+                // De frente se proyecta plana; por los costados sigue bajando sin estirarse.
+                mesh.uvs.append(xy + normal * (profile.last!.z - point.z))
             }
             // Dos anillos repetidos en una arista viva no forman cara.
             guard index > 0, rings[index - 1].0 != point else { continue }

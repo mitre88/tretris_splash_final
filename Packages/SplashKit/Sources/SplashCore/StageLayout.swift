@@ -39,6 +39,12 @@ public struct StageLayout: Equatable, Sendable {
     /// Franja que nada importante debe cruzar.
     public var fold: CGRect?
 
+    /// Zona libre de pliegue para los avisos de pausa y fin.
+    public private(set) var card: CGRect = .zero
+    /// Portada: marco del tablero de exhibición y zona del título y los botones.
+    public private(set) var showcase: CGRect = .zero
+    public private(set) var menu: CGRect = .zero
+
     public var cell: CGFloat { board.width / CGFloat(Board.columns) }
 
     /// - Parameters:
@@ -76,16 +82,40 @@ public struct StageLayout: Equatable, Sendable {
         } else {
             layOutTall(safe)
         }
+        layOutScreens(safe)
+    }
+
+    private mutating func layOutScreens(_ safe: CGRect) {
+        switch mode {
+        case .tall, .rail:
+            card = safe.insetBy(dx: 16, dy: 12)
+            menu = card
+            let height = min(safe.height * 0.62, safe.width * 1.25)
+            showcase = CGRect(x: safe.midX - height / 4, y: safe.minY + safe.height * 0.47 - height / 2, width: height / 2, height: height)
+        case .panels:
+            let start = (fold?.maxX ?? size.width / 2) + 8
+            card = CGRect(x: start, y: safe.minY, width: safe.maxX - start, height: safe.height).insetBy(dx: 12, dy: 12)
+            menu = card
+            let width = (fold?.minX ?? size.width / 2) - safe.minX
+            let height = min(safe.height * 0.86, width * 1.5)
+            showcase = CGRect(x: safe.minX + width / 2 - height / 4, y: safe.midY - height / 2, width: height / 2, height: height)
+        case .laptop:
+            let start = (fold?.maxY ?? size.height / 2) + 8
+            card = CGRect(x: safe.minX, y: start, width: safe.width, height: safe.maxY - start).insetBy(dx: 16, dy: 8)
+            menu = card
+            let height = ((fold?.minY ?? size.height / 2) - safe.minY) * 0.94
+            showcase = CGRect(x: safe.midX - height / 4, y: safe.minY + 4, width: height / 2, height: height)
+        }
     }
 
     // MARK: Modos
 
     private mutating func layOutTall(_ safe: CGRect) {
-        let gap: CGFloat = 10
-        let side: CGFloat = 12
+        let gap: CGFloat = 20
+        let side: CGFloat = 16
         let statusHeight: CGFloat = 54
         let controlHeight = min(76, safe.height * 0.1)
-        let railWidth = max(66, min(110, safe.width * 0.18))
+        let railWidth = max(60, min(110, safe.width * 0.17))
         let room = safe.height - statusHeight - controlHeight - gap * 3
         let cell = Self.cell(width: safe.width - side * 2 - gap - railWidth, height: room)
         let group = cell * 10 + gap + railWidth
@@ -97,13 +127,13 @@ public struct StageLayout: Equatable, Sendable {
         controls[.pause] = CGRect(x: x + group - 46, y: safe.minY + (statusHeight - 46) / 2, width: 46, height: 46)
         let rail = CGRect(x: board.maxX + gap, y: top, width: railWidth, height: board.height)
         stackSlots(in: rail, columns: 1, gap: 8)
-        let bar = CGRect(x: side, y: safe.maxY - controlHeight, width: safe.width - side * 2, height: controlHeight)
+        let bar = CGRect(x: 12, y: safe.maxY - controlHeight, width: safe.width - 24, height: controlHeight)
         placeRow([.left, .right, .down, .turn, .drop], in: bar, gap: 8)
     }
 
     private mutating func layOutRail(_ safe: CGRect) {
-        let margin: CGFloat = max(10, safe.width * 0.02)
-        let area = safe.insetBy(dx: margin, dy: min(margin, 12))
+        let margin: CGFloat = max(16, safe.width * 0.025)
+        let area = safe.insetBy(dx: margin, dy: min(margin, 14))
         let minimumRail: CGFloat = max(120, min(280, safe.width * 0.32))
         let cell = Self.cell(width: area.width - margin - minimumRail, height: area.height)
         let railWidth = min(max(minimumRail, area.width - margin - cell * 10), minimumRail * 1.15)
@@ -136,12 +166,12 @@ public struct StageLayout: Equatable, Sendable {
     }
 
     private mutating func layOutPanels(_ safe: CGRect, _ line: CGRect) {
-        let margin: CGFloat = 12
-        let clearance: CGFloat = 10
+        let margin: CGFloat = 16
+        let clearance: CGFloat = 8
         let left = CGRect(x: safe.minX, y: safe.minY, width: line.minX - clearance - safe.minX, height: safe.height)
-            .insetBy(dx: margin, dy: 5)
+            .insetBy(dx: margin, dy: 13)
         let right = CGRect(x: line.maxX + clearance, y: safe.minY, width: safe.maxX - line.maxX - clearance, height: safe.height)
-            .insetBy(dx: margin, dy: 5)
+            .insetBy(dx: margin, dy: 13)
 
         let button = min(96, max(56, min(safe.height * 0.125, left.width * 0.2)))
         let cell = Self.cell(width: left.width - button - margin, height: left.height)

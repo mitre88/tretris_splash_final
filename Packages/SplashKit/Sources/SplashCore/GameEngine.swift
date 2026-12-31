@@ -33,6 +33,8 @@ public struct Score: Equatable, Sendable {
     public var bigWaves = 0
     public var level = 1
 
+    public init() {}
+
     /// Mismos valores base que la versión 1.0, para que el récord guardado siga siendo comparable.
     static func base(rows: Int) -> Int { [0, 100, 300, 500, 800][min(rows, 4)] }
 }
