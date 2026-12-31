@@ -73,7 +73,7 @@ public struct StageLayout: Equatable, Sendable {
             mode = .panels
             let line = [division, crease].compactMap { $0 }.first {
                 $0.height > $0.width && $0.minX > size.width * 0.3 && $0.maxX < size.width * 0.7
-            } ?? CGRect(x: size.width / 2, y: 0, width: 0, height: size.height)
+            } ?? CGRect(x: Self.split(safe, size), y: 0, width: 0, height: size.height)
             fold = line
             layOutPanels(safe, line)
         } else if size.height < size.width * 1.65 {
@@ -164,7 +164,7 @@ public struct StageLayout: Equatable, Sendable {
         let gap: CGFloat = 8
         let button = min(96, (railWidth - gap) / 2, rail.height * 0.135)
         let controlsHeight = button * 3 + gap * 2
-        let statusHeight = min(150, max(62, rail.height * 0.13))
+        let statusHeight = min(150, max(78, rail.height * 0.13))
         controls[.pause] = CGRect(x: rail.maxX - 44, y: rail.minY, width: 44, height: 44)
         status = CGRect(x: rail.minX, y: rail.minY, width: railWidth - 48, height: statusHeight)
         pairedSlots(
@@ -198,6 +198,15 @@ public struct StageLayout: Equatable, Sendable {
         queue = [frame(1, top, tall), frame(0, second, small), frame(1, second, small), frame(0, third, small), frame(1, third, small)]
     }
 
+    /// Sin pliegue, la división cede lo que el tablero necesite para usar todo el alto.
+    private static func split(_ safe: CGRect, _ size: CGSize) -> CGFloat {
+        let board = cell(width: .infinity, height: safe.height - 12) * (CGFloat(Board.columns) + 0.84) + 8
+        let needed = safe.minX + board + panelButton(safe) + 56
+        return min(max(size.width / 2, needed), size.width * 0.62)
+    }
+
+    private static func panelButton(_ safe: CGRect) -> CGFloat { min(96, max(56, safe.height * 0.125)) }
+
     private mutating func layOutPanels(_ safe: CGRect, _ line: CGRect) {
         let margin: CGFloat = 16
         let clearance: CGFloat = 8
@@ -206,7 +215,7 @@ public struct StageLayout: Equatable, Sendable {
         let right = CGRect(x: line.maxX + clearance, y: safe.minY, width: safe.maxX - line.maxX - clearance, height: safe.height)
             .insetBy(dx: margin, dy: 6)
 
-        let button = min(96, max(56, min(safe.height * 0.125, left.width * 0.2)))
+        let button = Self.panelButton(safe)
         let cell = Self.cell(width: left.width - button - margin, height: left.height)
         let rim = Self.rim(cell)
         board = CGRect(x: left.maxX - rim - cell * 10, y: left.midY - cell * 10, width: cell * 10, height: cell * 20)

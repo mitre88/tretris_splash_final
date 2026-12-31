@@ -10,7 +10,7 @@ struct GameView: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             BoardTouchArea(cell: layout.cell).placed(in: layout.board)
-            StatusView(isCompact: layout.mode == .tall).placed(in: layout.status)
+            StatusView(isCompact: layout.mode == .tall, isNarrow: layout.status.width < 150).placed(in: layout.status)
             HoldSlot().placed(in: layout.hold)
             ForEach(Array(layout.queue.enumerated()), id: \.offset) { index, frame in
                 if index == 0 { SlotCaption(text: "Next").placed(in: frame) }
@@ -166,6 +166,7 @@ private struct SlotCaption: View {
 
 private struct StatusView: View {
     let isCompact: Bool
+    let isNarrow: Bool
     @Environment(GameSession.self) private var session
 
     var body: some View {
@@ -183,7 +184,8 @@ private struct StatusView: View {
                 if let banner = session.banner, banner.rows < 4 {
                     notice(banner).foregroundStyle(Palette.brass).id(banner.id).transition(.push(from: .bottom).combined(with: .opacity))
                 } else {
-                    HStack(spacing: 10) {
+                    let line = isNarrow ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: 10))
+                    line {
                         Text("Level \(session.score.level)")
                         Text("\(session.score.rows) rows")
                     }
@@ -193,7 +195,7 @@ private struct StatusView: View {
             }
             .font(.system(.subheadline, design: .rounded, weight: .bold))
             .animation(.snappy(duration: 0.25), value: session.banner)
-            if !isCompact, session.record > 0 {
+            if !isCompact, !isNarrow, session.record > 0 {
                 Text("Best \(session.record.formatted())")
                     .font(.system(.footnote, design: .rounded, weight: .bold))
                     .foregroundStyle(Palette.brass)

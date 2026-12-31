@@ -343,10 +343,11 @@ final class GameSession {
 
     private func saveRecord() {
         guard screen == .playing, engine.score.points > record else { return }
+        record = engine.score.points
         #if DEBUG || MEDICION
+        // Una demostración no toca el récord guardado.
         guard demo == nil else { return }
         #endif
-        record = engine.score.points
         Record.value = record
     }
 

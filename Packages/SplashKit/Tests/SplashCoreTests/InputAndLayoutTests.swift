@@ -57,6 +57,7 @@ struct LayoutTests {
         Screen("iPhone 17 Pro Max", 440, 956, .tall, insets: StageInsets(top: 62, bottom: 34)),
         Screen("iPhone horizontal", 956, 440, .panels, insets: StageInsets(leading: 62, bottom: 21, trailing: 62)),
         Screen("Duo cerrado", 466, 678, .rail, insets: StageInsets(top: 0, bottom: 20, trailing: 84)),
+        Screen("Duo cerrado horizontal", 678, 466, .panels, insets: StageInsets(leading: 84, bottom: 34)),
         Screen("Duo abierto", 951, 669, .panels, insets: StageInsets(top: 24, bottom: 20)),
         Screen("Duo como libro", 951, 669, .panels, insets: StageInsets(top: 24, bottom: 20), division: CGRect(x: 455, y: 0, width: 41, height: 669)),
         Screen("Duo portátil", 669, 951, .laptop, insets: StageInsets(top: 24, bottom: 20), division: CGRect(x: 0, y: 455, width: 669, height: 41)),
@@ -108,5 +109,7 @@ struct LayoutTests {
         let closed = try #require(Self.screens.first { $0.testDescription == "Duo cerrado" }).layout
         let open = try #require(Self.screens.first { $0.testDescription == "Duo abierto" }).layout
         #expect(open.cell > closed.cell)
+        let sideways = try #require(Self.screens.first { $0.testDescription == "Duo cerrado horizontal" }).layout
+        #expect(sideways.cell > 17)
     }
 }
