@@ -295,7 +295,7 @@ final class GameSession {
         case .clearing(let clear):
             bannerID += 1
             banner = Banner(id: bannerID, rows: clear.rows.count, combo: clear.combo, points: clear.points, level: nil)
-            bannerLeft = clear.isBigWave ? 1.7 : 1.0
+            bannerLeft = clear.isBigWave ? GameEngine.celebrationDuration + 0.3 : 1.1
             announce(clear)
         case .levelUp(let level):
             bannerID += 1

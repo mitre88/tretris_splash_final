@@ -165,6 +165,8 @@ final class DebrisPool {
         activeCount = 0
         for index in shards.indices where shards[index].life > 0 {
             shards[index].life -= dt
+            // Fuera de la alberca duran un instante: no deben tapar la cola.
+            if abs(shards[index].entity.position.x) > 5.5 * Workshop.unit { shards[index].life = min(shards[index].life, 0.3) }
             if shards[index].life <= 0 {
                 retireShard(index)
             } else {
@@ -174,6 +176,7 @@ final class DebrisPool {
         }
         for index in drops.indices where drops[index].life > 0 {
             drops[index].life -= dt
+            if abs(drops[index].entity.position.x) > 5.5 * Workshop.unit { drops[index].life = min(drops[index].life, 0.25) }
             guard drops[index].life > 0 else {
                 drops[index].entity.isEnabled = false
                 continue

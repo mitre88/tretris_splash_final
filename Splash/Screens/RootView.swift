@@ -7,6 +7,7 @@ import SwiftUI
 /// teléfono mueve la cámara en lugar de cambiar de vista.
 struct RootView: View {
     @Environment(GameSession.self) private var session
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         GeometryReader { proxy in
@@ -18,6 +19,7 @@ struct RootView: View {
                 if let scene = session.scene {
                     StageView(scene: scene, session: session)
                         .accessibilityHidden(true)
+                        .allowsHitTesting(false)
                     screens(layout)
                         .transition(.opacity)
                 } else {
@@ -67,7 +69,8 @@ struct RootView: View {
         if request.screen == .home {
             framing = StageFraming(size: request.layout.size, board: request.layout.showcase, yaw: -26, pitch: -16)
         }
-        scene.apply(framing, animated: !isFirst)
+        // Con Reducir movimiento la cámara cambia de golpe, sin recorrido.
+        scene.apply(framing, animated: !isFirst && !reduceMotion)
     }
 }
 
@@ -150,7 +153,14 @@ private struct LoadingView: View {
                     .multilineTextAlignment(.center)
                     .padding(32)
             } else {
-                ProgressView().controlSize(.large)
+                VStack(spacing: 20) {
+                    Text(verbatim: AppName.visible)
+                        .font(.system(size: 44, weight: .black, design: .rounded))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                    ProgressView().controlSize(.large)
+                }
+                .padding(24)
             }
         }
         .foregroundStyle(.white)

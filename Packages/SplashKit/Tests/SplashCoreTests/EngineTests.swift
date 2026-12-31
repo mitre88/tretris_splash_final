@@ -131,6 +131,12 @@ struct EngineTests {
         #expect(clear.removed.count == 40)
         #expect(clear.points == 800)
         #expect(game.score.bigWaves == 1)
+        // La siguiente pieza espera mientras el aviso está sobre el tablero.
+        game.advance(by: GameEngine.clearDuration)
+        #expect(game.phase == .celebrating(remaining: GameEngine.celebrationDuration) && game.piece == nil)
+        check(!game.move(columns: 1) && !game.swapHold())
+        game.advance(by: GameEngine.celebrationDuration)
+        #expect(game.phase == .falling && game.piece != nil)
     }
 
     @Test("Limpiar en piezas seguidas suma combo y fallar lo corta")

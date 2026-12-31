@@ -114,21 +114,23 @@ public struct StageLayout: Equatable, Sendable {
     // MARK: Modos
 
     private mutating func layOutTall(_ safe: CGRect) {
-        let gap: CGFloat = 20
-        let side: CGFloat = 20
+        let gap: CGFloat = 10
+        let side: CGFloat = 12
         let statusHeight: CGFloat = 54
         let controlHeight = min(76, safe.height * 0.1)
         let railWidth = max(60, min(110, safe.width * 0.17))
-        let room = safe.height - statusHeight - controlHeight - gap * 3
+        let room = safe.height - statusHeight - controlHeight - gap * 2
         let cell = Self.cell(width: safe.width - side * 2 - gap - railWidth, height: room)
-        let group = cell * 10 + gap + railWidth
-        let x = safe.midX - group / 2
-        let top = safe.minY + statusHeight + gap + max(0, room - cell * 20) / 2
+        let rim = Self.rim(cell)
+        let group = cell * 10 + rim * 2 + gap + railWidth
+        let x = safe.midX - group / 2 + rim
+        let top = safe.minY + statusHeight + gap + rim + max(0, room - rim * 2 - cell * 20) / 2
 
         board = CGRect(x: x, y: top, width: cell * 10, height: cell * 20)
-        status = CGRect(x: x, y: safe.minY, width: group - 52, height: statusHeight)
-        controls[.pause] = CGRect(x: x + group - 46, y: safe.minY + (statusHeight - 46) / 2, width: 46, height: 46)
-        let rail = CGRect(x: board.maxX + gap, y: top, width: railWidth, height: board.height)
+        let edge = x - rim + group
+        status = CGRect(x: x - rim + 4, y: safe.minY, width: group - 60, height: statusHeight)
+        controls[.pause] = CGRect(x: edge - 46, y: safe.minY + (statusHeight - 46) / 2, width: 46, height: 46)
+        let rail = CGRect(x: board.maxX + rim + gap, y: top, width: railWidth, height: board.height)
         stackSlots(in: rail, gap: 8)
         let bar = CGRect(x: 12, y: safe.maxY - controlHeight, width: safe.width - 24, height: controlHeight)
         placeRow([.left, .right, .down, .turn, .drop], in: bar, gap: 8)
@@ -143,21 +145,22 @@ public struct StageLayout: Equatable, Sendable {
     }
 
     private mutating func layOutRail(_ safe: CGRect) {
-        let margin: CGFloat = max(16, safe.width * 0.025)
-        let area = safe.insetBy(dx: margin, dy: min(margin, 14))
+        let margin: CGFloat = max(10, safe.width * 0.02)
+        let area = safe.insetBy(dx: margin, dy: 6)
         let below = Self.roomy(safe, in: size)
         let right = max(area.maxX, below.maxX - 10)
         let width = right - area.minX
         let minimumRail: CGFloat = max(120, min(280, width * 0.31))
         let cell = Self.cell(width: width - margin - minimumRail, height: area.height)
-        let railWidth = min(max(minimumRail, width - margin - cell * 10), minimumRail * 1.15)
-        let group = cell * 10 + margin + railWidth
-        let x = area.minX + (width - group) / 2
+        let rim = Self.rim(cell)
+        let railWidth = min(max(minimumRail, width - margin - rim * 2 - cell * 10), minimumRail * 1.15)
+        let group = cell * 10 + rim * 2 + margin + railWidth
+        let x = area.minX + (width - group) / 2 + rim
         let top = area.midY - cell * 10
         board = CGRect(x: x, y: top, width: cell * 10, height: cell * 20)
 
         let railTop = below == safe ? top : max(top, below.minY)
-        let rail = CGRect(x: board.maxX + margin, y: railTop, width: railWidth, height: board.maxY - railTop)
+        let rail = CGRect(x: board.maxX + rim + margin, y: railTop, width: railWidth, height: board.maxY - railTop)
         let gap: CGFloat = 8
         let button = min(96, (railWidth - gap) / 2, rail.height * 0.135)
         let controlsHeight = button * 3 + gap * 2
@@ -199,15 +202,16 @@ public struct StageLayout: Equatable, Sendable {
         let margin: CGFloat = 16
         let clearance: CGFloat = 8
         let left = CGRect(x: safe.minX, y: safe.minY, width: line.minX - clearance - safe.minX, height: safe.height)
-            .insetBy(dx: margin, dy: 13)
+            .insetBy(dx: margin, dy: 6)
         let right = CGRect(x: line.maxX + clearance, y: safe.minY, width: safe.maxX - line.maxX - clearance, height: safe.height)
-            .insetBy(dx: margin, dy: 13)
+            .insetBy(dx: margin, dy: 6)
 
         let button = min(96, max(56, min(safe.height * 0.125, left.width * 0.2)))
         let cell = Self.cell(width: left.width - button - margin, height: left.height)
-        board = CGRect(x: left.maxX - cell * 10, y: left.midY - cell * 10, width: cell * 10, height: cell * 20)
+        let rim = Self.rim(cell)
+        board = CGRect(x: left.maxX - rim - cell * 10, y: left.midY - cell * 10, width: cell * 10, height: cell * 20)
         // Lo que sobra a la izquierda se reparte, sin acercar el tablero al pliegue.
-        let spare = max(0, left.width - button - margin - cell * 10)
+        let spare = max(0, left.width - button - margin - rim * 2 - cell * 10)
         board.origin.x -= spare / 3
 
         let gap: CGFloat = 12
@@ -231,19 +235,19 @@ public struct StageLayout: Equatable, Sendable {
     private mutating func layOutLaptop(_ safe: CGRect, _ division: CGRect) {
         let margin: CGFloat = 12
         let top = CGRect(x: safe.minX, y: safe.minY, width: safe.width, height: division.minY - 8 - safe.minY)
-            .insetBy(dx: margin, dy: 4)
+            .insetBy(dx: margin, dy: 6)
         let bottom = CGRect(x: safe.minX, y: division.maxY + 8, width: safe.width, height: safe.maxY - division.maxY - 8)
             .insetBy(dx: margin, dy: 8)
         let cell = Self.cell(width: top.width * 0.5, height: top.height)
         board = CGRect(x: top.midX - cell * 5, y: top.midY - cell * 10, width: cell * 10, height: cell * 20)
 
-        let sideWidth = (top.width - board.width) / 2 - margin
+        let sideWidth = (top.width - board.width) / 2 - margin - Self.rim(cell)
         let holdSide = min(sideWidth * 0.75, 110)
-        hold = CGRect(x: board.minX - margin - holdSide, y: board.minY, width: holdSide, height: holdSide)
+        hold = CGRect(x: board.minX - margin - Self.rim(cell) - holdSide, y: board.minY, width: holdSide, height: holdSide)
         let slotHeight = min(76, (board.height - 32) / 5)
         let slotWidth = min(sideWidth, 110)
         queue = (0..<GameEngine.queueLength).map {
-            CGRect(x: board.maxX + margin, y: board.minY + CGFloat($0) * (slotHeight + 8), width: slotWidth, height: slotHeight)
+            CGRect(x: board.maxX + margin + Self.rim(cell), y: board.minY + CGFloat($0) * (slotHeight + 8), width: slotWidth, height: slotHeight)
         }
 
         let gap: CGFloat = 14
@@ -262,8 +266,12 @@ public struct StageLayout: Equatable, Sendable {
     // MARK: Piezas comunes
 
     private static func cell(width: CGFloat, height: CGFloat) -> CGFloat {
-        max(8, min(width / CGFloat(Board.columns), height / CGFloat(Board.visibleRows)))
+        // El brocal ocupa sitio por los cuatro lados.
+        max(8, min((width - 8) / (CGFloat(Board.columns) + 0.84), (height - 8) / (CGFloat(Board.visibleRows) + 0.84)))
     }
+
+    /// Ancho del brocal en pantalla, con el poco que la perspectiva lo agranda.
+    static func rim(_ cell: CGFloat) -> CGFloat { cell * 0.42 + 4 }
 
     /// HOLD primero y la cola después, en una columna.
     private mutating func stackSlots(in area: CGRect, gap: CGFloat) {

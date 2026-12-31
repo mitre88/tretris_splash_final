@@ -87,6 +87,11 @@ struct LayoutTests {
                 #expect(overlap.isNull || overlap.width * overlap.height < 0.5, "\(name) se encima con \(other)")
             }
         }
+        // El tablero con su brocal deja aire por todos lados, igual a izquierda que a derecha del conjunto.
+        let framed = layout.board.insetBy(dx: -StageLayout.rim(layout.cell), dy: -StageLayout.rim(layout.cell))
+        #expect(framed.minX >= 8 && framed.minY >= 4 && framed.maxY <= layout.size.height - 4, "\(framed)")
+        if layout.mode == .tall { #expect(abs(framed.minX - (layout.size.width - layout.hold.maxX)) < 1) }
+        for frame in frames.dropFirst().map(\.1) { #expect(framed.intersection(frame).width <= 0.5 || framed.intersection(frame).isNull) }
         for (control, frame) in layout.controls { #expect(min(frame.width, frame.height) >= 44, "\(control)") }
         #expect(min(layout.hold.width, layout.hold.height) >= 40)
         #expect(layout.status.intersection(layout.board).isNull)

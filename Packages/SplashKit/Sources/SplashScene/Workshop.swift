@@ -25,10 +25,10 @@ public extension PieceKind {
         case .bar: 0xFF5A46
         case .block: 0xF6F1E7
         case .tee: 0xE9AE45
-        case .stepRight: 0x7E2C95
+        case .stepRight: 0x8C1C68
         case .stepLeft: 0x2450CC
-        case .hookLeft: 0x0F8A5F
-        case .hookRight: 0xFF6FA3
+        case .hookLeft: 0x06402E
+        case .hookRight: 0xFFA3C8
         }
     }
 }
@@ -148,7 +148,7 @@ final class Workshop {
     private let cores: [PieceKind: any Material]
     let pool, deck, dish, water, rim: any Material
     private(set) var caustics: UnlitMaterial
-    let shadow, ripple, ghostLine, flash: any Material
+    let shadow, ripple, ghostLine, ghostEdge, flash: any Material
     let environment: EnvironmentResource
     let shards: [MeshResource]
     let drop: MeshResource
@@ -187,12 +187,12 @@ final class Workshop {
         gel.emissiveColor = .init(color: color(SIMD3(1, 0.16, 0.08)))
         gel.emissiveIntensity = 0.12
         var resin = pbr(white, map: try texture(set.resin, .color), roughness: 0.12, clearcoat: 1)
-        resin.emissiveColor = .init(color: color(SIMD3(0.35, 0.05, 0.45)))
+        resin.emissiveColor = .init(color: color(SIMD3(0.45, 0.04, 0.28)))
         resin.emissiveIntensity = 0.10
         var brass = pbr(white, map: try texture(set.brass, .color), roughness: 1, metallic: 1)
         brass.roughness = .init(scale: 1, texture: try texture(set.brassRoughness, .raw))
-        var glass = pbr(SIMD3(0.02, 0.42, 0.27), roughness: 0.03, clearcoat: 1)
-        glass.blending = .transparent(opacity: 0.66)
+        var glass = pbr(SIMD3(0.01, 0.17, 0.12), roughness: 0.03, clearcoat: 1)
+        glass.blending = .transparent(opacity: 0.88)
         let silicone = pbr(PieceKind.hookRight.style.tint, roughness: 0.62, normal: try texture(set.dotNormal, .normal))
         shells = [
             .bar: gel,
@@ -203,9 +203,13 @@ final class Workshop {
             .hookLeft: glass,
             .hookRight: silicone
         ]
+        // El núcleo claro dentro del vidrio oscuro la separa del agua a cualquier distancia.
+        var glow = pbr(SIMD3(0.66, 1, 0.30), roughness: 0.4)
+        glow.emissiveColor = .init(color: color(SIMD3(0.55, 1, 0.25)))
+        glow.emissiveIntensity = 0.55
         cores = [
             .bar: pbr(SIMD3(1, 0.52, 0.30), roughness: 0.5),
-            .hookLeft: pbr(SIMD3(0.45, 0.95, 0.60), roughness: 0.35, clearcoat: 0.6)
+            .hookLeft: glow
         ]
 
         pool = pbr(white, map: try texture(set.pool, .color), roughness: 0.22, clearcoat: 0.6, normal: try texture(set.poolNormal, .normal))
@@ -227,8 +231,12 @@ final class Workshop {
         ripple = try unlit(set.ring)
         var line = UnlitMaterial(applyPostProcessToneMap: false)
         line.color = .init(tint: .white)
-        line.blending = .transparent(opacity: 0.92)
+        line.blending = .transparent(opacity: 1.0)
         ghostLine = line
+        var edge = UnlitMaterial(applyPostProcessToneMap: false)
+        edge.color = .init(tint: color(SIMD3(0.02, 0.14, 0.20)))
+        edge.blending = .transparent(opacity: 0.75)
+        ghostEdge = edge
         var flash = UnlitMaterial(applyPostProcessToneMap: false)
         flash.color = .init(tint: .white)
         self.flash = flash
@@ -243,7 +251,7 @@ final class Workshop {
     func ghostFill(_ kind: PieceKind) -> any Material {
         var m = UnlitMaterial(applyPostProcessToneMap: false)
         m.color = .init(tint: platformColor(Textures.color(kind.style.tint)))
-        m.blending = .transparent(opacity: 0.30)
+        m.blending = .transparent(opacity: 0.45)
         return m
     }
 
@@ -261,8 +269,8 @@ final class Workshop {
         return entity
     }
 
-    func ghost(_ kind: PieceKind, cells: [Cell]) -> (line: MeshResource, fill: MeshResource) {
-        (mesh(kind, cells, use: 2), mesh(kind, cells, use: 3))
+    func ghost(_ kind: PieceKind, cells: [Cell]) -> (line: MeshResource, fill: MeshResource, edge: MeshResource) {
+        (mesh(kind, cells, use: 2), mesh(kind, cells, use: 3), mesh(kind, cells, use: 4))
     }
 
     private func mesh(_ kind: PieceKind, _ cells: [Cell], use: Int) -> MeshResource {
@@ -278,9 +286,11 @@ final class Workshop {
             let core = [ProfilePoint(0.36, 0.16), ProfilePoint(0.30, 0.24), ProfilePoint(0.30, 0.36), ProfilePoint(0.36, 0.46), ProfilePoint(0.42, 0.49)]
             geometry = PieceGeometry.solid(cells: cells, profile: core, radius: 0.40, concaveRadius: 0.05)
         case 2:
-            geometry = PieceGeometry.band(cells: cells, outer: 0.05, inner: 0.13, radius: 0.18, concaveRadius: 0.12)
+            geometry = PieceGeometry.band(cells: cells, outer: 0.05, inner: 0.16, radius: 0.18, concaveRadius: 0.12)
+        case 4:
+            geometry = PieceGeometry.band(cells: cells, outer: 0, inner: 0.21, radius: 0.2, concaveRadius: 0.10)
         default:
-            geometry = PieceGeometry.plate(cells: cells, inset: 0.13, radius: 0.18, concaveRadius: 0.12)
+            geometry = PieceGeometry.plate(cells: cells, inset: 0.16, radius: 0.18, concaveRadius: 0.12)
         }
         let mesh = (try? Self.mesh(geometry, name: "\(kind) \(use)")) ?? MeshResource.generateBox(size: Self.unit * 0.9)
         meshes[key] = mesh

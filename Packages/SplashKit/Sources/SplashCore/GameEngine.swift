@@ -45,6 +45,8 @@ public struct GameEngine: Sendable {
     public enum Phase: Equatable, Sendable {
         case falling
         case clearing(rows: [Int], remaining: Double)
+        /// Tras cuatro filas la siguiente pieza espera a que termine la celebración.
+        case celebrating(remaining: Double)
         case over
     }
 
@@ -52,6 +54,7 @@ public struct GameEngine: Sendable {
     static let lockDelay = 0.5
     static let maximumLockResets = 15
     static let clearDuration = 0.42
+    public static let celebrationDuration = 0.8
 
     public private(set) var board: Board
     public private(set) var piece: FallingPiece?
@@ -115,6 +118,13 @@ public struct GameEngine: Sendable {
                 return
             }
             finishClearing(rows)
+        case .celebrating(let remaining):
+            guard remaining <= seconds else {
+                phase = .celebrating(remaining: remaining - seconds)
+                return
+            }
+            phase = .falling
+            spawn(bag.next())
         case .falling:
             fall(for: seconds)
         }
@@ -260,8 +270,12 @@ public struct GameEngine: Sendable {
             score.level = level
             events.append(.levelUp(level))
         }
-        phase = .falling
-        spawn(bag.next())
+        if rows.count >= 4 {
+            phase = .celebrating(remaining: Self.celebrationDuration)
+        } else {
+            phase = .falling
+            spawn(bag.next())
+        }
     }
 
     private mutating func spawn(_ kind: PieceKind) {

@@ -131,6 +131,16 @@
         }
       }
     },
+    "Combo ×%lld +%@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combo ×%1$lld +%2$@"
+          }
+        }
+      }
+    },
     "Done": {
       "localizations": {
         "es": {
@@ -141,12 +151,12 @@
         }
       }
     },
-    "Double!": {
+    "Double! +%@": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¡Doble!"
+            "value": "¡Doble! +%@"
           }
         }
       }
@@ -267,6 +277,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nivel %lld"
+          }
+        }
+      }
+    },
+    "Level %lld!": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Nivel %lld!"
           }
         }
       }
@@ -441,12 +461,12 @@
         }
       }
     },
-    "Splash!": {
+    "Splash! +%@": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¡Chapuzón!"
+            "value": "¡Chapuzón! +%@"
           }
         }
       }
@@ -511,12 +531,12 @@
         }
       }
     },
-    "Triple!": {
+    "Triple! +%@": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¡Triple!"
+            "value": "¡Triple! +%@"
           }
         }
       }

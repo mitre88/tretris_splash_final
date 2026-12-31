@@ -178,12 +178,21 @@ private struct StatusView: View {
                 .accessibilityLabel("Score")
                 .accessibilityValue(Text(session.score.points, format: .number))
                 .accessibilityIdentifier("score")
-            HStack(spacing: 10) {
-                Text("Level \(session.score.level)")
-                Text("\(session.score.rows) rows")
+            // Los avisos cortos van aquí, fuera del tablero.
+            ZStack(alignment: .leading) {
+                if let banner = session.banner, banner.rows < 4 {
+                    notice(banner).foregroundStyle(Palette.brass).id(banner.id).transition(.push(from: .bottom).combined(with: .opacity))
+                } else {
+                    HStack(spacing: 10) {
+                        Text("Level \(session.score.level)")
+                        Text("\(session.score.rows) rows")
+                    }
+                    .foregroundStyle(Palette.foam)
+                    .transition(.opacity)
+                }
             }
             .font(.system(.subheadline, design: .rounded, weight: .bold))
-            .foregroundStyle(Palette.foam)
+            .animation(.snappy(duration: 0.25), value: session.banner)
             if !isCompact, session.record > 0 {
                 Text("Best \(session.record.formatted())")
                     .font(.system(.footnote, design: .rounded, weight: .bold))
@@ -195,27 +204,36 @@ private struct StatusView: View {
         .minimumScaleFactor(0.5)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: isCompact ? .leading : .topLeading)
     }
+
+    private func notice(_ banner: GameSession.Banner) -> Text {
+        if let level = banner.level { return Text("Level \(level)!") }
+        let points = banner.points.formatted()
+        if banner.combo > 1 { return Text("Combo ×\(banner.combo) +\(points)") }
+        switch banner.rows {
+        case 1: return Text("Splash! +\(points)")
+        case 2: return Text("Double! +\(points)")
+        default: return Text("Triple! +\(points)")
+        }
+    }
 }
 
+/// Solo las cuatro filas ocupan el tablero, y mientras tanto la siguiente pieza espera.
 private struct BannerView: View {
     @Environment(GameSession.self) private var session
 
     var body: some View {
         ZStack {
-            if let banner = session.banner {
+            if let banner = session.banner, banner.rows >= 4 {
                 VStack(spacing: 2) {
-                    title(banner)
-                        .font(.system(size: banner.rows >= 4 ? 44 : 32, weight: .black, design: .rounded))
-                        .foregroundStyle(banner.rows >= 4 ? Palette.brass : .white)
-                    if banner.combo > 1 {
-                        Text("Combo ×\(banner.combo)").font(.system(.title3, design: .rounded, weight: .heavy))
-                    }
-                    if banner.points > 0 {
-                        Text(verbatim: "+\(banner.points.formatted())").font(.system(.title3, design: .rounded, weight: .heavy)).monospacedDigit()
-                    }
+                    Text("Tidal wave!")
+                        .font(.system(size: 44, weight: .black, design: .rounded))
+                        .foregroundStyle(Palette.brass)
+                    if banner.combo > 1 { Text("Combo ×\(banner.combo)") }
+                    Text(verbatim: "+\(banner.points.formatted())").monospacedDigit()
                 }
+                .font(.system(.title3, design: .rounded, weight: .heavy))
                 .foregroundStyle(.white)
-                .multilineTextAlignment(.center)
+                .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 .padding(.horizontal, 18)
                 .padding(.vertical, 12)
@@ -228,16 +246,6 @@ private struct BannerView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .animation(.bouncy(duration: 0.3), value: session.banner)
         .accessibilityHidden(true)
-    }
-
-    private func title(_ banner: GameSession.Banner) -> Text {
-        if let level = banner.level { return Text("Level \(level)") }
-        switch banner.rows {
-        case 1: return Text("Splash!")
-        case 2: return Text("Double!")
-        case 3: return Text("Triple!")
-        default: return Text("Tidal wave!")
-        }
     }
 }
 

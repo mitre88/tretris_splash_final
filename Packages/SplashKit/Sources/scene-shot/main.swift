@@ -94,6 +94,25 @@ if mode == "icono" {
     exit(0)
 }
 
+if mode == "muestra" {
+    // Una pieza de cada tipo sobre el agua, para medir contraste.
+    var board = Board()
+    for (index, kind) in PieceKind.allCases.enumerated() {
+        for cell in kind.baseCells { board.set(Tile(kind: kind, partID: index + 1), at: cell + Cell(index % 2 == 0 ? 0 : 5, (index / 2) * 4)) }
+    }
+    let engine = GameEngine(generator: SeededGenerator(seed: 1), board: board)
+    scene.reset(to: engine)
+    let camera = try Camera(scene: scene, width: Int(width * 2), height: Int(height * 2))
+    for _ in 0..<50 {
+        scene.update(1.0 / 60)
+        try await camera.frame(1.0 / 60)
+    }
+    try camera.save(path)
+    let b = layout.board
+    print("TABLERO \(b.minX * 2) \(b.minY * 2) \(b.width * 2 / 10)")
+    exit(0)
+}
+
 var engine = GameEngine(generator: SeededGenerator(seed: 11))
 var player = AutoPlayer(pace: 0.05, huntsBigWaves: true)
 let step = 1.0 / 60

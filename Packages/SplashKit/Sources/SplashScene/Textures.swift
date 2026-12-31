@@ -123,7 +123,7 @@ enum Textures {
     static func resin(_ size: Int) -> CGImage {
         Pixels(size, size) { u, v in
             let swirl = cloud(u + 0.12 * noise(u, v, cells: 3, seed: 8), v, cells: 4, seed: 12)
-            var color = simd_mix(rgb(0x4B1466), rgb(0xA743B8), SIMD3(repeating: simd_smoothstep(0.3, 0.7, swirl)))
+            var color = simd_mix(rgb(0x560A3E), rgb(0xB42C86), SIMD3(repeating: simd_smoothstep(0.3, 0.7, swirl)))
             let fleck = spots(u, v, cells: 11, seed: 71)
             if hash(fleck.id, 2, 3) < 0.4 { color = simd_mix(color, rgb(0xFFD98A), SIMD3(repeating: simd_clamp((0.13 - fleck.near) * 14, 0, 1))) }
             return SIMD4(color, 1)
@@ -151,7 +151,7 @@ enum Textures {
 
     /// Fondo de la alberca: un azulejo por casilla, con junta clara.
     static func poolColor(columns: Int, rows: Int, tile: Int) -> CGImage {
-        let tones = [0x5CC2CE, 0x50B6C6, 0x68CBD3, 0x47ACBF].map { rgb($0) }
+        let tones = [0x36A3B4, 0x2C98AB, 0x41AEBC, 0x268FA3].map { rgb($0) }
         return Pixels(columns * tile, rows * tile) { u, v in
             let x = u * Float(columns), y = v * Float(rows)
             let c = Int(x), r = Int(y)
@@ -159,7 +159,7 @@ enum Textures {
             var color = tones[Int(hash(c, r, 40) * 3.99)] * (0.97 + 0.06 * noise(u, v, cells: 60, seed: 41))
             // Una línea de carril marca el centro, como en una piscina.
             if c == columns / 2 - 1 || c == columns / 2 { color *= 0.965 }
-            return SIMD4(simd_mix(rgb(0xD3EFEE), color, SIMD3(repeating: simd_smoothstep(0.018, 0.045, edge))), 1)
+            return SIMD4(simd_mix(rgb(0xA9DCE0), color, SIMD3(repeating: simd_smoothstep(0.018, 0.045, edge))), 1)
         }.image()
     }
 
@@ -182,7 +182,7 @@ enum Textures {
             let bend = SIMD2(noise(u, v, cells: 6, seed: 61), noise(u, v, cells: 6, seed: 62)) - 0.5
             let spot = spots(u + bend.x * 0.07, v + bend.y * 0.07, cells: 7, seed: 60)
             let line = 1 - simd_smoothstep(0, 0.16, spot.second - spot.near)
-            return SIMD4(1, 1, 1, line * 0.42 * (0.45 + 0.55 * noise(u, v, cells: 4, seed: 63)))
+            return SIMD4(1, 1, 1, line * 0.34 * (0.45 + 0.55 * noise(u, v, cells: 4, seed: 63)))
         }.image()
     }
 

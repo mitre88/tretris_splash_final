@@ -60,6 +60,7 @@ public final class StageScene {
     private let ghost = Entity()
     private let ghostLine = ModelEntity()
     private let ghostFill = ModelEntity()
+    private let ghostEdge = ModelEntity()
     private let caustics: ModelEntity
     private var causticsClock = 0.0
     private var causticsDue = 0.0
@@ -141,6 +142,9 @@ public final class StageScene {
         world.addChild(debris.root)
         ghost.addChild(ghostLine)
         ghost.addChild(ghostFill)
+        ghost.addChild(ghostEdge)
+        ghostLine.position.z = 0.03 * u
+        ghostEdge.position.z = -0.02 * u
         ghost.position.z = 0.10 * u
         ghost.isEnabled = false
         world.addChild(ghost)
@@ -347,6 +351,7 @@ public final class StageScene {
         let shape = workshop.ghost(landing.kind, cells: landing.cells.map { $0 - base })
         if ghostLine.model?.mesh !== shape.line {
             ghostLine.model = ModelComponent(mesh: shape.line, materials: [workshop.ghostLine])
+            ghostEdge.model = ModelComponent(mesh: shape.edge, materials: [workshop.ghostEdge])
             ghostFill.model = ModelComponent(mesh: shape.fill, materials: [workshop.ghostFill(landing.kind)])
         }
         ghost.position.x = Float(base.column - 5) * Workshop.unit
