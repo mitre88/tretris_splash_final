@@ -28,7 +28,7 @@ public extension PieceKind {
         case .stepRight: 0x8C1C68
         case .stepLeft: 0x2450CC
         case .hookLeft: 0x06402E
-        case .hookRight: 0xFFA3C8
+        case .hookRight: 0x262A33
         }
     }
 }
@@ -49,7 +49,7 @@ extension PieceKind {
             return PieceStyle(profile: Self.round(bevel: 0.13, depth: 0.76, crown: 0.07), radius: 0.17, concaveRadius: 0.10, squash: 0.3, stiffness: 900, damping: 0.55, splashes: false, tint: tint)
         case .hookLeft: // Vidrio grueso con el frente hundido como una lente.
             return PieceStyle(profile: Self.lens(), radius: 0.2, concaveRadius: 0.12, squash: 0.35, stiffness: 800, damping: 0.45, splashes: false, tint: tint)
-        case .hookRight: // Silicona mate.
+        case .hookRight: // Silicona negra con agarre.
             return PieceStyle(profile: Self.round(bevel: 0.24, depth: 0.74, crown: 0.03), radius: 0.27, concaveRadius: 0.14, squash: 1.2, stiffness: 340, damping: 0.34, splashes: true, tint: tint)
         }
     }
@@ -193,7 +193,7 @@ final class Workshop {
         brass.roughness = .init(scale: 1, texture: try texture(set.brassRoughness, .raw))
         var glass = pbr(SIMD3(0.01, 0.17, 0.12), roughness: 0.03, clearcoat: 1)
         glass.blending = .transparent(opacity: 0.88)
-        let silicone = pbr(PieceKind.hookRight.style.tint, roughness: 0.62, normal: try texture(set.dotNormal, .normal))
+        let silicone = pbr(PieceKind.hookRight.style.tint, roughness: 0.55, clearcoat: 0.15, normal: try texture(set.dotNormal, .normal))
         shells = [
             .bar: gel,
             .block: pbr(white, map: try texture(set.terrazzo, .color), roughness: 0.34, clearcoat: 0.35, normal: soft),

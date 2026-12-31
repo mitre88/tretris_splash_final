@@ -43,7 +43,7 @@ public struct DragTracker: Sendable {
     public func ended(translation: CGSize, velocity: CGSize, location: CGFloat) -> Action? {
         guard let axis else { return .turn(location < 0.5 ? .counterclockwise : .clockwise) }
         guard axis == .vertical, abs(velocity.height) > abs(velocity.width) else { return nil }
-        if velocity.height > 900 { return .hardDrop }
+        if velocity.height > 700 { return .hardDrop }
         if velocity.height < -500, translation.height < -cell { return .hold }
         return nil
     }
